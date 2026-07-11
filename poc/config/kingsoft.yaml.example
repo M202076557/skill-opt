@@ -1,0 +1,5 @@
+# 金山云大模型配置示例 — 复制为 kingsoft.yaml 并填入真实 api_key
+enabled: true
+api_key: "your-api-key-here"
+base_url: "https://kspmas.ksyun.com/v1"
+model: "deepseek-v4-flash"

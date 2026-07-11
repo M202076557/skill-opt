@@ -1,0 +1,895 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "fable-poc",
+  "transcript_source": "fable-pi-traces",
+  "n_sessions": 40,
+  "target_skill_path": "SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "fable_28adaa966397",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "0c88b345-c0ed-5682-a401-3426286a55c8"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_665419885497",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "9b715271-464f-5d8d-b631-1fd91d76ba0c"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_e5affd4ca17a",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "6db40d27-a7ad-5d14-81b5-68955438f658"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_5c4a4bdeaedd",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node",
+      "system": "",
+      "attempted_solution": "Big task. Plan: build ray-traced FPS (WebGL2 fragment-shader ray tracer — real rays, real bounces), CSGO-style — buy menu, money, rounds, bots. Procedural textures + SFX. Big settings menu. Then headless playtest: screenshots, texture/SFX verification, error check. First — look at archive.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "c8b2960c-c1ac-567e-a6d8-84434586fa08"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_341e9a3e9f58",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "",
+      "system": "",
+      "attempted_solution": "Big task. Plan: build ray-traced FPS (WebGL2 fragment-shader ray tracer — real rays, real bounces), CSGO-style — buy menu, money, rounds, bots. Procedural textures + SFX. Big settings menu. Then headless playtest: screenshots, texture/SFX verification, error check. First — look at archive.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'first' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "c26315df-7b8c-556c-a3a7-22b77d76f82f"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_9cae4c317db5",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "d66f8771-96bc-5584-92d2-016a3d2289e3"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_871766385213",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88",
+      "system": "",
+      "attempted_solution": "Big task. Plan: build ray-traced FPS (WebGL2 fragment-shader ray tracer — real rays, real bounces), CSGO-style — buy menu, money, rounds, bots. Procedural textures + SFX. Big settings menu. Then headless playtest: screenshots, texture/SFX verification, error check. First — look at archive.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "4236a5a5-43ea-5b4b-b794-3c6d016d1820"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_15e6fdac96fc",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'first' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "e2a1751d-60b7-5a02-aa11-4ee66572a879"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_b41921d8b8be",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n-x--- 161 lane lane 20480 Jun 12 14:08 ..\ndrwxrwxr-x   3 lane lane  4096 Jun 12 09:49 archives\ndrwxrwxr-x  86 lane lane  4096 Jun 12 09:52 node_modules\n-rw-rw-r--   1 lane lane   287 Jun 12 09:52 package.json\n-rw-rw-r…",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/archives/rblx/archive.json\"}\nTOOL RESULT: 1\t{",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'package.js' and summarize the next concrete action for: …[earlier truncated]…\n-x--- 161 lane lane 20480 Jun 12 14:08 ..\ndrwxrwxr-x   3 lane lane  4096 Jun 12 09:49 archives\ndrw",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "ca41edd3-186f-5486-b1c3-38e5e018654c"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_c64337d3da5f",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\natform — auth, avatars, multiplayer worlds, studio editor, real-time physics — generated in a single shot. Express backend, Three.js 3D rendering, WebSocket multiplayer. 4 pre-built official games, catalog system, fri…",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"grep -n \\\"url\\\" /home/lane/AIArchives/public/js/app.js | head; wc -l /home/lane/AIArchives/public/js/app.js /home/lane/AIArchives/public/index.html\", \"description\": \"Check h…\nTOOL RESULT: 93:          <a href=\"${e.url}\" target=\"_blank\" class=\"btn btn-primary\">Launch App ↗</a>\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ,…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)",
+      "system": "",
+      "attempted_solution": "Now game.js — player physics, weapons, bots AI, rounds, economy. Biggest file.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'app.js' and summarize the next concrete action for: …[earlier truncated]…\natform — auth, avatars, multiplayer worlds, studio editor, real-time physics — generated in a sing",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "fb37856e-e51b-5a21-aa65-fcf3fe614dd6"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_ea1a0075733d",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n 1\tconst express = require('express');\n2\tconst path = require('path');\n3\tconst fs = require('fs');\n4\tconst { spawn } = require('child_process');\n5\t\n6\tconst app = express();\n7\tconst PORT = Number(process.env.PORT) || 4…",
+      "context_excerpt": "ASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/archives/rblx/archive.json\"}\nTOOL RESULT: 1\t{\nASSISTANT (tool call) Bash input={\"command\": \"grep -n \\\"url\\\" /home/lane/AIArchives/public/js/app.js | head; wc -l /home/lane/AIArchives/public/js/app.js /home/lane/AIArchives/public/index.html\", \"description\": \"Check h…\nTOOL RESULT: 93:          <a href=\"${e.url}\" target=\"_blank\" class=\"btn btn-primary\">Launch App ↗</a>\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ,…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)",
+      "system": "",
+      "attempted_solution": "Renderer done. Now audio — pure-DSP SFX generators (testable arrays) + playback engine.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'archive.js' and summarize the next concrete action for: …[earlier truncated]…\n 1\tconst express = require('express');\n2\tconst path = require('path');\n3\tconst fs = require('fs');",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "233c564c-fa23-5bd2-8ff4-a0ccf5e0310d"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_951f3bf8f086",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "64c4a2d9-2020-5cbc-ac52-3c93eaf66d20"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_1e4728b0d3d0",
+      "project": "/workspace",
+      "intent": "Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of configs/settings, you will playtest the",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"ls -la /home/lane/AIArchives/ && cat /home/lane/AIArchives/README.md 2>/dev/null | head -50\", \"description\": \"List archive contents and read README\"}\nTOOL RESULT: total 88\nASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');",
+      "system": "",
+      "attempted_solution": "Node + Chrome available. Good for playtest. Now inspect archive structure.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'readme.md' and summarize the next concrete action for: Make a first person fast paced ultimate 3D shooter. Think CSgo but modern and ray-traced. Yes, ray-traced. Have lots of ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "e3e05a3f-7c23-5103-99ba-c19f9c8d9573"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_877d5e01c4d8",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n lane lane  4096 Jun 12 09:52 node_modules\n-rw-rw-r--   1 lane lane   287 Jun 12 09:52 package.json\n-rw-rw-r--   1 lane lane 37037 Jun 12 09:52 package-lock.json\ndrwxrwxr-x   4 lane lane  4096 Jun 12 09:49 public\ndrwx…",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"which node npm chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; node --version 2>/dev/null; ls /usr/bin | grep -i -E 'chrom|firefox' 2>/dev/null | h…\nTOOL RESULT: /home/lane/.nvm/versions/node/v25.5.0/bin/node\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIArchives/package.json; echo ---; find /home/lane/AIArchives/archives /home/lane/AIArchives/public /home/lane/AIArchives/server -type f | grep -v node_module…\nTOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/archives/rblx/archive.json\"}\nTOOL RESULT: 1\t{",
+      "system": "",
+      "attempted_solution": "Renderer done. Now audio — pure-DSP SFX generators (testable arrays) + playback engine.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'package.js' and summarize the next concrete action for: …[earlier truncated]…\n lane lane  4096 Jun 12 09:52 node_modules\n-rw-rw-r--   1 lane lane   287 Jun 12 09:52 package.jso",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "49d292b6-5db0-56d0-8256-09bbc995fa35"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_30a5e9664c68",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n -type f | grep -v node_modules | head -40\", \"description\": \"Inspect package.json and file tree\"}\nTOOL RESULT: {\n  \"name\": \"ai-archives\",\n  \"version\": \"1.0.0\",\n  \"description\": \"AI Archives — only the leaps that matte…",
+      "context_excerpt": "TOOL RESULT: {\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/server/index.js\"}\nTOOL RESULT: 1\tconst express = require('express');\nASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/archives/rblx/archive.json\"}\nTOOL RESULT: 1\t{\nASSISTANT (tool call) Bash input={\"command\": \"grep -n \\\"url\\\" /home/lane/AIArchives/public/js/app.js | head; wc -l /home/lane/AIArchives/public/js/app.js /home/lane/AIArchives/public/index.html\", \"description\": \"Check h…\nTOOL RESULT: 93:          <a href=\"${e.url}\" target=\"_blank\" class=\"btn btn-primary\">Launch App ↗</a>\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ,…",
+      "system": "",
+      "attempted_solution": "Renderer done. Now audio — pure-DSP SFX generators (testable arrays) + playback engine.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.js' and summarize the next concrete action for: …[earlier truncated]…\n -type f | grep -v node_modules | head -40\", \"description\": \"Inspect package.json and file tree\"}\n",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "eecf7713-9e33-5db7-957e-090520c1b4f6"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_fe5b3e80d483",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n\tconst { spawn } = require('child_process');\n5\t\n6\tconst app = express();\n7\tconst PORT = Number(process.env.PORT) || 4000;\n8\tconst ARCHIVES_DIR = path.join(__dirname, '..', 'archives');\n9\tconst gameProcs = [];\n10\t\n11\tf…",
+      "context_excerpt": "ASSISTANT (tool call) Read input={\"file_path\": \"/home/lane/AIArchives/archives/rblx/archive.json\"}\nTOOL RESULT: 1\t{\nASSISTANT (tool call) Bash input={\"command\": \"grep -n \\\"url\\\" /home/lane/AIArchives/public/js/app.js | head; wc -l /home/lane/AIArchives/public/js/app.js /home/lane/AIArchives/public/index.html\", \"description\": \"Check h…\nTOOL RESULT: 93:          <a href=\"${e.url}\" target=\"_blank\" class=\"btn btn-primary\">Launch App ↗</a>\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ,…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)",
+      "system": "",
+      "attempted_solution": "Now game.js — player physics, weapons, bots AI, rounds, economy. Biggest file.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'archive.js' and summarize the next concrete action for: …[earlier truncated]…\n\tconst { spawn } = require('child_process');\n5\t\n6\tconst app = express();\n7\tconst PORT = Number(pro",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "909ef659-6ac5-5413-9593-920b2691df6c"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_83010f8337c4",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nr.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a primary ray against the analytic scene (AABBs + spheres), then\\n// shadow rays, AO rays, and reflection bounces …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStor…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…",
+      "system": "",
+      "attempted_solution": "Now main.js — bootstrap, input, screens, loop, test API.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'map.js' and summarize the next concrete action for: …[earlier truncated]…\nr.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// c",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "e258dd0c-f3cc-5a12-84d6-058ce12256ea"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_c6ca08887b52",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ, maxX, maxY, maxZ, materialId].…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStor…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…",
+      "system": "",
+      "attempted_solution": "Now HUD — viewmodel canvas, radar, killfeed, damage numbers, buy menu.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'map.js' and summarize the next concrete action for: …[earlier truncated]…\n={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NE",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "ad9e3b3e-f6c4-5de4-b710-fdc6e3c976d4"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_319c6d721c19",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\na single shot. Express backend, Three.js 3D rendering, WebSocket multiplayer. 4 pre-built official games, catalog system, friends, currencies.\",\n8\t  \"description\": \"A complete Roblox-inspired sandbox platform built en…",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"grep -n \\\"url\\\" /home/lane/AIArchives/public/js/app.js | head; wc -l /home/lane/AIArchives/public/js/app.js /home/lane/AIArchives/public/index.html\", \"description\": \"Check h…\nTOOL RESULT: 93:          <a href=\"${e.url}\" target=\"_blank\" class=\"btn btn-primary\">Launch App ↗</a>\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/map.js\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ,…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)",
+      "system": "",
+      "attempted_solution": "Now HUD — viewmodel canvas, radar, killfeed, damage numbers, buy menu.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'app.js' and summarize the next concrete action for: …[earlier truncated]…\na single shot. Express backend, Three.js 3D rendering, WebSocket multiplayer. 4 pre-built official",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "817daae0-6cba-5dca-9a21-55e837214deb"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_6f347b2258c7",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nh\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStorage, and every value is reachable as setti…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…",
+      "system": "",
+      "attempted_solution": "Now index.html + CSS.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'settings.js' and summarize the next concrete action for: …[earlier truncated]…\nh\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "17914369-22ff-54c2-8f1c-c688c6145424"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_55b829256f87",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\ngs: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStorage, and every value is reachable as settings.get('group.key').\\n\\nconst STORAGE_KEY = 'neonstrike.settings.v1';\\n\\nexport const SCHEMA = …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…",
+      "system": "",
+      "attempted_solution": "Game code complete. Now playtest harness — puppeteer-core + system Chrome.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'settings.js' and summarize the next concrete action for: …[earlier truncated]…\ngs: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStorage, and every valu",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "9bc7f5cd-75e3-5b61-ba81-28682d1a60dd"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_ea871b494452",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nr ray tracer. No rasterized geometry: every pixel\\n// casts a primary ray against the analytic scene (AABBs + spheres), then\\n// shadow rays, AO rays, and reflection bounces per settings.\\n\\nimport { BOXES, LIGHTS, SU…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStor…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…",
+      "system": "",
+      "attempted_solution": "Now index.html + CSS.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'map.js' and summarize the next concrete action for: …[earlier truncated]…\nr ray tracer. No rasterized geometry: every pixel\\n// casts a primary ray against the analytic sce",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "3f92e33c-6881-5784-9bbd-49139fbf923c"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_b7413d97c471",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, minY, minZ, maxX, maxY, maxZ, materialId].\\n// Coordinates: y up, floor top at y=0. Arena spans x -41..41, z -31..31.\\n\\…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/map.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js\", \"content\": \"// WebGL2 fragment-shader ray tracer. No rasterized geometry: every pixel\\n// casts a pr…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/renderer.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no Audio…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStor…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…",
+      "system": "",
+      "attempted_solution": "Now main.js — bootstrap, input, screens, loop, test API.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'map.js' and summarize the next concrete action for: …[earlier truncated]…\n\", \"content\": \"// NEONSTRIKE map: \\\"VECTOR\\\" — a CS-style three-lane arena.\\n// Boxes are [minX, m",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "1b234e37-fc91-5a10-a2b4-757f677ada88"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_d395183d2771",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n   melee: true,  sfx: 'knife',        reloadTime: 0 },\\n  pistol:  { name: 'VP-9 Sidearm',   slot: 1, price: 0,    dmg: 28,  hsMult: 4,   rpm: 352, mag: 12, reserve: 36,  range: 999, spread: 0.011, auto: false, sfx: '…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…",
+      "system": "",
+      "attempted_solution": "Game code complete. Now playtest harness — puppeteer-core + system Chrome.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'game.js' and summarize the next concrete action for: …[earlier truncated]…\n   melee: true,  sfx: 'knife',        reloadTime: 0 },\\n  pistol:  { name: 'VP-9 Sidearm',   slot:",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "0d9363a6-3de1-5696-8cba-510b6f8e9990"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_b140caee3eb6",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nerT = 0;\\n    this.hitmarkerHead = false;\\n    this.vignetteT = 0;\\n    this.killfeed = [];\\n    this.lastWeapon = null;\\n    this.w …[truncated]\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archiv…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…",
+      "system": "",
+      "attempted_solution": "Playtest needs tiny PNG decoder (`png.mjs`) — node zlib + filter reconstruction. Write it.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'hud.js' and summarize the next concrete action for: …[earlier truncated]…\nerT = 0;\\n    this.hitmarkerHead = false;\\n    this.vignetteT = 0;\\n    this.killfeed = [];\\n    t",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "779c9229-280c-51fc-9192-8ee62b4379cf"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_746bd771f252",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n: 0.75 },\\n      fov: { label: 'Field of View', type: 'range', min: 60, max: 120, step: 1, default: 95 },\\n      rayBounces: { label: 'RT Reflection Bounces', type: 'range', min: 0, max: 3, step: 1, default: 1 },\\n   …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…",
+      "system": "",
+      "attempted_solution": "Game code complete. Now playtest harness — puppeteer-core + system Chrome.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'settings.js' and summarize the next concrete action for: …[earlier truncated]…\n: 0.75 },\\n      fov: { label: 'Field of View', type: 'range', min: 60, max: 120, step: 1, default",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "f5445a20-c7c6-5696-b85b-a86df36cd3e8"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_e3eada005b05",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\ntings.js';\\nimport { HUD, buildBuyMenu } from './hud.js';\\nimport { MATERIAL_NAMES } from './map.js';\\n\\nconst $ = id => document.getElementById(id);\\n\\nconst settings = new Settings();\\nconst audio = new AudioEngine(…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/package.json (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"content\": \"// NEONSTRIKE automated playtest. Headless Chrome (SwiftShader WebGL2):\\n//  1. boot + zero cons…",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'hud.js' and summarize the next concrete action for: …[earlier truncated]…\ntings.js';\\nimport { HUD, buildBuyMenu } from './hud.js';\\nimport { MATERIAL_NAMES } from './map.j",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "2f327ad7-0a9f-5b78-a13b-248265e55228"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_1b4cc08ced61",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nn    this.ctx = this.canvas.getContext('2d');\\n    this.crosshairEl = document.getElementById('crosshair');\\n    this.tracers = [];   // {x1,y1,x2,y2,t}\\n    this.flashT = 0;\\n    this.dmgNumbers = []; // {x,y,t,text,…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…",
+      "system": "",
+      "attempted_solution": "Playtest needs tiny PNG decoder (`png.mjs`) — node zlib + filter reconstruction. Write it.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'hud.js' and summarize the next concrete action for: …[earlier truncated]…\nn    this.ctx = this.canvas.getContext('2d');\\n    this.crosshairEl = document.getElementById('cro",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "fe4d6ddc-1a70-5e5b-911d-440863729cf9"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_cfb51537e88a",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n from './audio.js';\\nimport { Settings, buildSettingsUI } from './settings.js';\\nimport { HUD, buildBuyMenu } from './hud.js';\\nimport { MATERIAL_NAMES } from './map.js';\\n\\nconst $ = id => document.getElementById(id)…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/package.json (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"content\": \"// NEONSTRIKE automated playtest. Headless Chrome (SwiftShader WebGL2):\\n//  1. boot + zero cons…",
+      "system": "",
+      "attempted_solution": "Playtest needs tiny PNG decoder (`png.mjs`) — node zlib + filter reconstruction. Write it.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'audio.js' and summarize the next concrete action for: …[earlier truncated]…\n from './audio.js';\\nimport { Settings, buildSettingsUI } from './settings.js';\\nimport { HUD, bui",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "e6098cc4-9355-5ffd-9ac3-53e54eb0bec1"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_9206ad082c90",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nath\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedural SFX. Every sound is synthesized into a Float32Array by pure DSP\\n// (no AudioContext needed for generation), so the p…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js\", \"content\": \"// Settings: schema-driven. UI is generated from SCHEMA, values persist to\\n// localStor…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/settings.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/game.js\", \"content\": \"// Game simulation: player movement/collision, hitscan weapons, bot AI with\\n// waypoint nav…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…",
+      "system": "",
+      "attempted_solution": "Now index.html + CSS.",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'audio.js' and summarize the next concrete action for: …[earlier truncated]…\nath\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/audio.js\", \"content\": \"// Procedura",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "df807793-7a9f-523b-a305-87333971b050"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_13a8d6e24511",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\ne/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (message): Now index.html + CSS.\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neon…",
+      "context_excerpt": "ASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/package.json (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"content\": \"// NEONSTRIKE automated playtest. Headless Chrome (SwiftShader WebGL2):\\n//  1. boot + zero cons…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs (file state is current in your context — no need to Read it back)",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'main.js' and summarize the next concrete action for: …[earlier truncated]…\ne/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTAN",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "2db0fa4b-915e-58cf-b9e8-f903b052f087"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_4c40a205fc67",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\ntruncated]\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (message): Game code…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/package.json (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"content\": \"// NEONSTRIKE automated playtest. Headless Chrome (SwiftShader WebGL2):\\n//  1. boot + zero cons…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"content\": \"// Minimal PNG reader for screenshot analysis. Supports 8-bit RGB/RGBA,\\n// non-interlaced (what Chro…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/png.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"cd /home/lane/AIArchives/archives/neonstrike/test && npm install --no-audit --no-fund 2>&1 | tail -2\", \"description\": \"Install puppeteer-core for playtest\"}",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'style.css' and summarize the next concrete action for: …[earlier truncated]…\ntruncated]\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/ap",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "1174ab6f-05ac-5e8c-b5e8-62f2fa3b4a25"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_ce07b19c68d5",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nuppeteer returns Uint8Array, not Buffer. Wrap.\nASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"old_string\": \"  read(buf) {\\n    if (buf.r…",
+      "context_excerpt": "ASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"old_string\": \"  read(buf) {\\n    if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('n…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/png.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -90\", \"description\": \"Run playtest again\", \"timeout\": 300000}\nTOOL RESULT: NEONSTRIKE playtest — serving on :37397, chrome: /usr/bin/google-chrome-stable\nASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"old_string\": \"// ---------- 5. gameplay ----------\\nconsole.log('[5] gameplay');\\ncons…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | sed -n '/\\\\[5\\\\]/,$p'\", \"description\": \"Re-run playtest, show gameplay section onward\", \"timeout\": 300000}\nTOOL RESULT: [5] gameplay",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\nuppeteer returns Uint8Array, not Buffer. Wrap.\nASSISTANT (tool call) Edit input={\"replace_all\": fa",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "e9ae24da-c507-5364-99a4-472e4aa53fef"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_d8fb2ed18ce8",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n non-interlaced (what Chrome screenshots produce). Returns RGBA pixels.\\n\\nimport zlib from 'zlib';\\n\\nexport const PNG = {\\n  read(buf) {\\n    if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG');\\n  …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/png.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"cd /home/lane/AIArchives/archives/neonstrike/test && npm install --no-audit --no-fund 2>&1 | tail -2\", \"description\": \"Install puppeteer-core for playtest\"}\nTOOL RESULT: added 81 packages in 2s\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -80\", \"description\": \"Run automated playtest, first pass\", \"timeout\": 300000}\nTOOL RESULT: NEONSTRIKE playtest — serving on :43591, chrome: /usr/bin/google-chrome-stable\nASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"old_string\": \"  read(buf) {\\n    if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('n…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/png.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -90\", \"description\": \"Run playtest again\", \"timeout\": 300000}",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\n non-interlaced (what Chrome screenshots produce). Returns RGBA pixels.\\n\\nimport zlib from 'zlib'",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "78e08835-90ff-5d0d-a025-04cea7a01dc4"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_8ea0adf730d7",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n   dmg: 28,  hsMult: 4,   rpm: 352, mag: 12, reserve: 36,  range: 999, spread: 0.011, auto: false, sfx: 'shot_pistol',  reloadTime: 1.6 },\\n  deagle:  { name: 'Hand Cannon',    slot: 1, price: 700,  dmg: 53,  hsMult: …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/game.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js\", \"content\": \"// HUD: DOM for stats/feeds/menus, a 2D overlay canvas for viewmodel weapon,\\n// muzzle flash…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/hud.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/js/main.js\", \"content\": \"// Bootstrap: wires renderer + game + HUD + settings, owns the frame loop,\\n// input handlin…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/js/main.js (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/index.html\", \"content\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<meta name=\\\"viewport…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…",
+      "system": "",
+      "attempted_solution": "Playtest needs tiny PNG decoder (`png.mjs`) — node zlib + filter reconstruction. Write it.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'game.js' and summarize the next concrete action for: …[earlier truncated]…\n   dmg: 28,  hsMult: 4,   rpm: 352, mag: 12, reserve: 36,  range: 999, spread: 0.011, auto: false,",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "a10cd10d-b9de-50c8-8004-13a0ae1d7218"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_9c7ac20003a4",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\nixels are\\n//     actually rendered (variance, not black, sky vs floor differ)\\n//  3. material swatch verification for every procedural texture\\n//  4. SFX verification: every generated buffer has sane duration/peak/…",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"content\": \"// Minimal PNG reader for screenshot analysis. Supports 8-bit RGB/RGBA,\\n// non-interlaced (what Chro…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/png.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"cd /home/lane/AIArchives/archives/neonstrike/test && npm install --no-audit --no-fund 2>&1 | tail -2\", \"description\": \"Install puppeteer-core for playtest\"}\nTOOL RESULT: added 81 packages in 2s\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -80\", \"description\": \"Run automated playtest, first pass\", \"timeout\": 300000}\nTOOL RESULT: NEONSTRIKE playtest — serving on :43591, chrome: /usr/bin/google-chrome-stable\nASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"old_string\": \"  read(buf) {\\n    if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('n…",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'aiarchives' and summarize the next concrete action for: …[earlier truncated]…\nixels are\\n//     actually rendered (variance, not black, sky vs floor differ)\\n//  3. material sw",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "3b370391-1477-593a-9140-2420044a307d"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_f3e5bbcc5ae9",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n%\n  ✔ sky view differs from spawn view — diff=93%\n[3] textures\n  ✔ texture \"asphalt floor\" produces pixels — mean=119 std=23.2\n  ✔ texture \"brick wall\" produces pixels — mean=142 std=31.5\n  ✔ texture \"wood crate\" prod…",
+      "context_excerpt": "ASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"old_string\": \"// ---------- 5. gameplay ----------\\nconsole.log('[5] gameplay');\\ncons…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | sed -n '/\\\\[5\\\\]/,$p'\", \"description\": \"Re-run playtest, show gameplay section onward\", \"timeout\": 300000}\nTOOL RESULT: [5] gameplay\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/debug-fire.mjs\", \"content\": \"// One-off: why does the close-range fire test miss?\\nimport puppeteer from 'puppeteer-core';\\…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/debug-fire.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node debug-fire.mjs 2>&1\", \"description\": \"Run fire debug script\", \"timeout\": 120000}\nTOOL RESULT: {",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\n%\n  ✔ sky view differs from spawn view — diff=93%\n[3] textures\n  ✔ texture \"asphalt floor\" produce",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "5b7f40ee-7862-51e3-bf7b-210d24355d70"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_45be79971f2f",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n/png.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"cd /home/lane/AIArchives/archives/neonstrike/test && npm install --no-audit --no-fund 2>&1 | tai…",
+      "context_excerpt": "ASSISTANT (tool call) Bash input={\"command\": \"cd /home/lane/AIArchives/archives/neonstrike/test && npm install --no-audit --no-fund 2>&1 | tail -2\", \"description\": \"Install puppeteer-core for playtest\"}\nTOOL RESULT: added 81 packages in 2s\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -80\", \"description\": \"Run automated playtest, first pass\", \"timeout\": 300000}\nTOOL RESULT: NEONSTRIKE playtest — serving on :43591, chrome: /usr/bin/google-chrome-stable\nASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"old_string\": \"  read(buf) {\\n    if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('n…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/png.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | tail -90\", \"description\": \"Run playtest again\", \"timeout\": 300000}\nTOOL RESULT: NEONSTRIKE playtest — serving on :37397, chrome: /usr/bin/google-chrome-stable",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\n/png.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) B",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "7577d185-cb2a-5eb3-801b-c5ec0ac33dfc"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_2977fec37da0",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\n4-asite renders — std=37.5 black=0%\n  ✔ 05-bsite renders — std=39.7 black=0%\n  ✔ 06-sky renders — std=60.7 black=0%\n  ✔ sky view differs from spawn view — diff=93%\n[3] textures\n  ✔ texture \"asphalt floor\" produces pix…",
+      "context_excerpt": "ASSISTANT (tool call) Edit input={\"replace_all\": false, \"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"old_string\": \"// ---------- 5. gameplay ----------\\nconsole.log('[5] gameplay');\\ncons…\nTOOL RESULT: The file /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs has been updated successfully. (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node playtest.mjs 2>&1 | sed -n '/\\\\[5\\\\]/,$p'\", \"description\": \"Re-run playtest, show gameplay section onward\", \"timeout\": 300000}\nTOOL RESULT: [5] gameplay\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/debug-fire.mjs\", \"content\": \"// One-off: why does the close-range fire test miss?\\nimport puppeteer from 'puppeteer-core';\\…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/debug-fire.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Bash input={\"command\": \"node debug-fire.mjs 2>&1\", \"description\": \"Run fire debug script\", \"timeout\": 120000}\nTOOL RESULT: {",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "mixed",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\n4-asite renders — std=37.5 black=0%\n  ✔ 05-bsite renders — std=39.7 black=0%\n  ✔ 06-sky renders — ",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "42de0d47-d310-584c-81a5-5c0c0eec6a6d"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "fable_4498adce683e",
+      "project": "/workspace",
+      "intent": "…[earlier truncated]…\ndi …[truncated]\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write …",
+      "context_excerpt": "TOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/index.html (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/app/public/css/style.css\", \"content\": \"* { margin: 0; padding: 0; box-sizing: border-box; }\\n\\n:root {\\n  --neon: #3dffc8;\\n  --…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/app/public/css/style.css (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/package.json\", \"content\": \"{\\n  \\\"name\\\": \\\"neonstrike-playtest\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scri…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/package.json (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/playtest.mjs\", \"content\": \"// NEONSTRIKE automated playtest. Headless Chrome (SwiftShader WebGL2):\\n//  1. boot + zero cons…\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstrike/test/playtest.mjs (file state is current in your context — no need to Read it back)\nASSISTANT (tool call) Write input={\"file_path\": \"/home/lane/AIArchives/archives/neonstrike/test/png.mjs\", \"content\": \"// Minimal PNG reader for screenshot analysis. Supports 8-bit RGB/RGBA,\\n// non-interlaced (what Chro…",
+      "system": "",
+      "attempted_solution": "Puppeteer returns Uint8Array, not Buffer. Wrap.",
+      "outcome": "fail",
+      "reference_kind": "rubric",
+      "reference": "Mention the project artifact 'index.html' and summarize the next concrete action for: …[earlier truncated]…\ndi …[truncated]\nTOOL RESULT: File created successfully at: /home/lane/AIArchives/archives/neonstri",
+      "judge": {},
+      "tags": [
+        "fable",
+        "coding-agent"
+      ],
+      "source_sessions": [
+        "8d72035c-eb7b-5a2c-950d-736618a35e5e"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    }
+  ],
+  "converter": {
+    "script": "convert_fable_traces.py",
+    "mock_mode": false,
+    "n_source_files": 40
+  }
+}
