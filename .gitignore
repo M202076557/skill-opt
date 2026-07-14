@@ -9,10 +9,31 @@
 build/
 dist/
 
-# Secrets and local config
+# Secrets and local config (never commit real credentials)
 .env
+.env.*
+!.env.example
 .secrets/
-poc/config/kingsoft.yaml
+**/*credentials*
+**/*secret*
+*.pem
+*.key
+*.p12
+*.pfx
+!**/SKILL.md
+
+# Real LLM/API config — keep only *.example
+poc/config/*.yaml
+!poc/config/*.yaml.example
+
+# Local/ops scratch (k8s kubeconfig, DB passwords, jump-host login notes)
+tmp/
+**/测试数据库配置*
+**/线上机器登录方式*
+**/k8s配置*
 
 # SkillOpt-Sleep runtime artifacts
 **/.skillopt-sleep/
+
+# Prod exports can embed plaintext passwords / jump-host creds in skill bodies
+experiment_data/prod_export/

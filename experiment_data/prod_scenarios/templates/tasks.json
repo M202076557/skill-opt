@@ -1,0 +1,566 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "prod-scenarios",
+  "tasks": [
+    {
+      "id": "S01-T1",
+      "scenario_id": "S01",
+      "domain": "monitoring_alert",
+      "intent": "[ESSD SLA 监控告警] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a01",
+      "skill_id": "prod-s01-essd-sla-monitor-v0",
+      "context_excerpt": "scenario=S01 agent=grafana监控告警 skills=['essd-sla-monitor']",
+      "input_fixture": "请检查 ESSD vhost test-cluster 过去30分钟 read_bw 是否跌零，write 延时是否超标，输出告警表格含 Grafana 链接。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "持续为0检测",
+        "延时超1s",
+        "Grafana快照链接",
+        "分组告警表格"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "持续为0检测"
+          },
+          {
+            "op": "contains",
+            "arg": "延时超1s"
+          }
+        ]
+      },
+      "tags": [
+        "monitoring_alert",
+        "prod-derived",
+        "agent:grafana监控告警",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S01-T2",
+      "scenario_id": "S01",
+      "domain": "monitoring_alert",
+      "intent": "[ESSD SLA 监控告警] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a01",
+      "skill_id": "prod-s01-essd-sla-monitor-v0",
+      "context_excerpt": "scenario=S01 upgrade_targets=['持续为0检测', '延时超1s', 'Grafana快照链接', '分组告警表格']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "持续为0检测"
+          },
+          {
+            "op": "contains",
+            "arg": "延时超1s"
+          },
+          {
+            "op": "contains",
+            "arg": "Grafana快照链接"
+          }
+        ]
+      },
+      "tags": [
+        "monitoring_alert",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "请检查 ESSD vhost test-cluster 过去30分钟 read_bw 是否跌零，write 延时是否超标，输出告警表格含 Grafana 链接。"
+    },
+    {
+      "id": "S02-T1",
+      "scenario_id": "S02",
+      "domain": "logging_tracing",
+      "intent": "[直播 CDN SLA 日志排障] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a02",
+      "skill_id": "prod-s02-live-sla-analysis-v0",
+      "context_excerpt": "scenario=S02 agent=CDN直播运维助手 skills=['live-sla-analysis']",
+      "input_fixture": "用户反馈 2026-07-10 14:32 直播流 live/demo123 卡顿，session_id=abc123，client_ip=1.2.3.4，请输出排障报告。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "时间精确到分钟",
+        "verify-ip",
+        "根因链条",
+        "P0/P1/P2待办"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "时间精确到分钟"
+          },
+          {
+            "op": "contains",
+            "arg": "verify-ip"
+          }
+        ]
+      },
+      "tags": [
+        "logging_tracing",
+        "prod-derived",
+        "agent:CDN直播运维助手",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S02-T2",
+      "scenario_id": "S02",
+      "domain": "logging_tracing",
+      "intent": "[直播 CDN SLA 日志排障] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a02",
+      "skill_id": "prod-s02-live-sla-analysis-v0",
+      "context_excerpt": "scenario=S02 upgrade_targets=['时间精确到分钟', 'verify-ip', '根因链条', 'P0/P1/P2待办']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "时间精确到分钟"
+          },
+          {
+            "op": "contains",
+            "arg": "verify-ip"
+          },
+          {
+            "op": "contains",
+            "arg": "根因链条"
+          }
+        ]
+      },
+      "tags": [
+        "logging_tracing",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "用户反馈 2026-07-10 14:32 直播流 live/demo123 卡顿，session_id=abc123，client_ip=1.2.3.4，请输出排障报告。"
+    },
+    {
+      "id": "S03-T1",
+      "scenario_id": "S03",
+      "domain": "service_tree_cmdb",
+      "intent": "[服务树集群与主机查询] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a03",
+      "skill_id": "prod-s03-knowledge-base-v0",
+      "context_excerpt": "scenario=S03 agent=服务树小助手 skills=['knowledge-base', '服务集群查询']",
+      "input_fixture": "查询 pgw 服务在 cn-beijing 区域有哪些集群，列出每个集群的主机 IP。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "服务名归一化",
+        "node_path映射",
+        "include_children",
+        "region筛选"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "服务名归一化"
+          },
+          {
+            "op": "contains",
+            "arg": "node_path映射"
+          }
+        ]
+      },
+      "tags": [
+        "service_tree_cmdb",
+        "prod-derived",
+        "agent:服务树小助手",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S03-T2",
+      "scenario_id": "S03",
+      "domain": "service_tree_cmdb",
+      "intent": "[服务树集群与主机查询] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a03",
+      "skill_id": "prod-s03-knowledge-base-v0",
+      "context_excerpt": "scenario=S03 upgrade_targets=['服务名归一化', 'node_path映射', 'include_children', 'region筛选']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "服务名归一化"
+          },
+          {
+            "op": "contains",
+            "arg": "node_path映射"
+          },
+          {
+            "op": "contains",
+            "arg": "include_children"
+          }
+        ]
+      },
+      "tags": [
+        "service_tree_cmdb",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "查询 pgw 服务在 cn-beijing 区域有哪些集群，列出每个集群的主机 IP。"
+    },
+    {
+      "id": "S04-T1",
+      "scenario_id": "S04",
+      "domain": "cloud_network_sop",
+      "intent": "[云网络故障 SOP 路由与诊断] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a04",
+      "skill_id": "prod-s04-cloudnet-sop-v0",
+      "context_excerpt": "scenario=S04 agent=cloudnet定位小助手 skills=['cloudnet-sop', 'cloudnet_diagnosis']",
+      "input_fixture": "两台 KEC 实例互访不通，源 10.0.1.1 目标 10.0.2.2，请按 SOP 排查并给出诊断结论。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "SOP严格匹配",
+        "不跳步",
+        "阈值vs日志告警",
+        "排查对象一致性"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "SOP严格匹配"
+          },
+          {
+            "op": "contains",
+            "arg": "不跳步"
+          }
+        ]
+      },
+      "tags": [
+        "cloud_network_sop",
+        "prod-derived",
+        "agent:cloudnet定位小助手",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S04-T2",
+      "scenario_id": "S04",
+      "domain": "cloud_network_sop",
+      "intent": "[云网络故障 SOP 路由与诊断] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a04",
+      "skill_id": "prod-s04-cloudnet-sop-v0",
+      "context_excerpt": "scenario=S04 upgrade_targets=['SOP严格匹配', '不跳步', '阈值vs日志告警', '排查对象一致性']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "SOP严格匹配"
+          },
+          {
+            "op": "contains",
+            "arg": "不跳步"
+          },
+          {
+            "op": "contains",
+            "arg": "阈值vs日志告警"
+          }
+        ]
+      },
+      "tags": [
+        "cloud_network_sop",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "两台 KEC 实例互访不通，源 10.0.1.1 目标 10.0.2.2，请按 SOP 排查并给出诊断结论。"
+    },
+    {
+      "id": "S05-T1",
+      "scenario_id": "S05",
+      "domain": "alert_rca",
+      "intent": "[VictoriaMetrics 告警根因分析] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a05",
+      "skill_id": "prod-s05-vm-alert-rca-v2-v0",
+      "context_excerpt": "scenario=S05 agent=告警分析专家 skills=['根因分析']",
+      "input_fixture": "分析 VictoriaMetrics 告警 vmalert_http_request_errors_total firing，实例 10.0.3.3，触发时间 2026-07-10 10:00。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "查询最小化",
+        "query_range≤5min",
+        "假设验证循环",
+        "置信度阈值80%"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "查询最小化"
+          },
+          {
+            "op": "contains",
+            "arg": "query_range≤5min"
+          }
+        ]
+      },
+      "tags": [
+        "alert_rca",
+        "prod-derived",
+        "agent:告警分析专家",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S05-T2",
+      "scenario_id": "S05",
+      "domain": "alert_rca",
+      "intent": "[VictoriaMetrics 告警根因分析] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a05",
+      "skill_id": "prod-s05-vm-alert-rca-v2-v0",
+      "context_excerpt": "scenario=S05 upgrade_targets=['查询最小化', 'query_range≤5min', '假设验证循环', '置信度阈值80%']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "查询最小化"
+          },
+          {
+            "op": "contains",
+            "arg": "query_range≤5min"
+          },
+          {
+            "op": "contains",
+            "arg": "假设验证循环"
+          }
+        ]
+      },
+      "tags": [
+        "alert_rca",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "分析 VictoriaMetrics 告警 vmalert_http_request_errors_total firing，实例 10.0.3.3，触发时间 2026-07-10 10:00。"
+    },
+    {
+      "id": "S06-T1",
+      "scenario_id": "S06",
+      "domain": "observability_hardware",
+      "intent": "[网络/物理机可观测查询] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a06",
+      "skill_id": "prod-s06-net-o11y-v0",
+      "context_excerpt": "scenario=S06 agent=可观测技能专家 skills=['net-o11y', 'o11y-server']",
+      "input_fixture": "查询交换机 hostname=sw-core-01 过去1小时 CRC 错误和带宽使用率，以及物理机 10.0.4.4 的 CPU/Load 指标。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "格式化输出减Token",
+        "device_metrics",
+        "物理机边界",
+        "Beidou指标"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "格式化输出减Token"
+          },
+          {
+            "op": "contains",
+            "arg": "device_metrics"
+          }
+        ]
+      },
+      "tags": [
+        "observability_hardware",
+        "prod-derived",
+        "agent:可观测技能专家",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S06-T2",
+      "scenario_id": "S06",
+      "domain": "observability_hardware",
+      "intent": "[网络/物理机可观测查询] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a06",
+      "skill_id": "prod-s06-net-o11y-v0",
+      "context_excerpt": "scenario=S06 upgrade_targets=['格式化输出减Token', 'device_metrics', '物理机边界', 'Beidou指标']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "格式化输出减Token"
+          },
+          {
+            "op": "contains",
+            "arg": "device_metrics"
+          },
+          {
+            "op": "contains",
+            "arg": "物理机边界"
+          }
+        ]
+      },
+      "tags": [
+        "observability_hardware",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "查询交换机 hostname=sw-core-01 过去1小时 CRC 错误和带宽使用率，以及物理机 10.0.4.4 的 CPU/Load 指标。"
+    },
+    {
+      "id": "S07-T1",
+      "scenario_id": "S07",
+      "domain": "rag_knowledge",
+      "intent": "[Region/服务路径知识归一化] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a07",
+      "skill_id": "prod-s07-region-query-v0",
+      "context_excerpt": "scenario=S07 agent=服务树小助手 skills=['region-query', 'knowledge-base']",
+      "input_fixture": "用户问「北京的 region 代码是什么，pgw 服务对应的服务树路径？」",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "内置Region映射",
+        "别名表",
+        "node_path转换",
+        "前置归一化层"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "内置Region映射"
+          },
+          {
+            "op": "contains",
+            "arg": "别名表"
+          }
+        ]
+      },
+      "tags": [
+        "rag_knowledge",
+        "prod-derived",
+        "agent:服务树小助手",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S07-T2",
+      "scenario_id": "S07",
+      "domain": "rag_knowledge",
+      "intent": "[Region/服务路径知识归一化] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a07",
+      "skill_id": "prod-s07-region-query-v0",
+      "context_excerpt": "scenario=S07 upgrade_targets=['内置Region映射', '别名表', 'node_path转换', '前置归一化层']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "内置Region映射"
+          },
+          {
+            "op": "contains",
+            "arg": "别名表"
+          },
+          {
+            "op": "contains",
+            "arg": "node_path转换"
+          }
+        ]
+      },
+      "tags": [
+        "rag_knowledge",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "用户问「北京的 region 代码是什么，pgw 服务对应的服务树路径？」"
+    },
+    {
+      "id": "S08-T1",
+      "scenario_id": "S08",
+      "domain": "ops_inspection",
+      "intent": "[KENC 每日运维巡检报告] 基线任务：验证 v0 skill 在典型业务输入下的结构化输出",
+      "agent_key": "a08",
+      "skill_id": "prod-s08-kenc-inspect-v0",
+      "context_excerpt": "scenario=S08 agent=kenc-inspect skills=['kenc-inspect']",
+      "input_fixture": "生成近24小时 KENC 运维巡检报告，区分阈值告警和日志告警，所有 ID 完整展示。",
+      "expected_behavior_v0": "可能缺失关键业务规则，输出不完整",
+      "expected_behavior_upgraded": [
+        "数据真实性",
+        "阈值/日志分节",
+        "ID完整性",
+        "notify_status正交"
+      ],
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "数据真实性"
+          },
+          {
+            "op": "contains",
+            "arg": "阈值/日志分节"
+          }
+        ]
+      },
+      "tags": [
+        "ops_inspection",
+        "prod-derived",
+        "agent:kenc-inspect",
+        "v0-baseline"
+      ],
+      "split": "train"
+    },
+    {
+      "id": "S08-T2",
+      "scenario_id": "S08",
+      "domain": "ops_inspection",
+      "intent": "[KENC 每日运维巡检报告] 升级验证：自升级后应满足线上 prod skill 的关键约束",
+      "agent_key": "a08",
+      "skill_id": "prod-s08-kenc-inspect-v0",
+      "context_excerpt": "scenario=S08 upgrade_targets=['数据真实性', '阈值/日志分节', 'ID完整性', 'notify_status正交']",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "数据真实性"
+          },
+          {
+            "op": "contains",
+            "arg": "阈值/日志分节"
+          },
+          {
+            "op": "contains",
+            "arg": "ID完整性"
+          }
+        ]
+      },
+      "tags": [
+        "ops_inspection",
+        "prod-derived",
+        "upgrade-gate"
+      ],
+      "split": "val",
+      "input_fixture": "生成近24小时 KENC 运维巡检报告，区分阈值告警和日志告警，所有 ID 完整展示。"
+    }
+  ]
+}

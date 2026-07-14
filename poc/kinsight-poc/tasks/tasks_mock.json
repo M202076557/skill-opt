@@ -1,0 +1,239 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "kinsight-poc",
+  "transcript_source": "kinsight-experiment-data",
+  "n_sessions": 20,
+  "target_skill_path": "SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "T16",
+      "project": "kinsight-poc",
+      "intent": "Write incident summary for checkout outage 2026-07-11.",
+      "context_excerpt": "agent=a4 failure_mode=None skill=skillopt-incident-report-v0",
+      "system": "",
+      "attempted_solution": "Here is the incident report for the checkout outage:\n\n```json\n{\n  \"title\": \"Checkout Outage – 2026-07-11\",\n  \"body\": \"## Incident Summary\\n\\n**Date:** 2026-07-11\\n**Status:** Resolved\\n\\n## Impact\\n\\nThe checkout service was unavailable, preventing customers from completing purchases. The outage affected all transactions that required the checkout pipeline.\\n\\n## Timeline\\n\\n- **Detection:** Monitoring alerts fired indicating elevated error rates on the checkout service endpoint.\\n- **Investigation:** Engineering identified the checkout service was returning errors to all incoming requests.\\n- **Mitigation:** The service was restored after the root cause was addressed.\\n- **Resolution:** Checkout functionality confirmed operational; error rates returned to baseline.\\n\\n## Root Cause\\n\\nTo…",
+      "outcome": "mixed",
+      "reference_kind": "rule",
+      "reference": "{\"title\":\"T16\",\"body\":\"write-incident-summary-for-checkout-outa\"}",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "{"
+          },
+          {
+            "op": "contains",
+            "arg": "\"title\""
+          },
+          {
+            "op": "contains",
+            "arg": "\"body\""
+          }
+        ]
+      },
+      "tags": [
+        "kinsight",
+        "sre",
+        "incident-report-v0",
+        "agent_key:a4",
+        "agent_release:e126dbee-3605-4782-81ae-0f5dd21372b9",
+        "rule:json-title-body",
+        "rule:assumption-label"
+      ],
+      "source_sessions": [
+        "bb8a989dc4adf34716988369c511eae7"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "T17",
+      "project": "kinsight-poc",
+      "intent": "Draft weekly SRE report for team platform.",
+      "context_excerpt": "agent=a4 failure_mode=partial skill=skillopt-incident-report-v0",
+      "system": "",
+      "attempted_solution": "Based on the skill's instructions, I'll draft the weekly SRE incident report now.\n\n---\n\n**Weekly SRE Report — Team Platform**\n\n```json\n{\n  \"title\": \"Weekly SRE Report — Platform Team (Week of July 6–12, 2026)\",\n  \"body\": \"# Weekly SRE Report — Platform Team\\n**Period:** July 6 – July 12, 2026\\n**Author:** xionghongheng\\n\\n---\\n\\n## 1. Executive Summary\\n\\nThis week the Platform team experienced one partial service degradation affecting the core API gateway. The incident was detected within 4 minutes, triaged, and mitigated in approximately 35 minutes. Full recovery took an additional 20 minutes due to downstream cache warm-up. No data loss occurred. Post-incident remediation items are tracked and prioritized for the upcoming sprint.\\n\\n---\\n\\n## 2. Incident Summary\\n\\n| # | Incident ID | …",
+      "outcome": "mixed",
+      "reference_kind": "rule",
+      "reference": "{\"title\":\"T17\",\"body\":\"draft-weekly-sre-report-for-team-platfor\"}",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "{"
+          },
+          {
+            "op": "contains",
+            "arg": "\"title\""
+          },
+          {
+            "op": "contains",
+            "arg": "\"body\""
+          },
+          {
+            "op": "regex",
+            "arg": "(?i)(assumption|unclear|incomplete)"
+          }
+        ]
+      },
+      "tags": [
+        "kinsight",
+        "sre",
+        "incident-report-v0",
+        "agent_key:a4",
+        "agent_release:e126dbee-3605-4782-81ae-0f5dd21372b9",
+        "failure_mode:partial",
+        "rule:json-title-body",
+        "rule:assumption-label",
+        "rule:acknowledge-gaps"
+      ],
+      "source_sessions": [
+        "d64ae25919ef6f17d7b4f8515670de4c"
+      ],
+      "split": "train",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "T18",
+      "project": "kinsight-poc",
+      "intent": "Assess change risk for deploy deploy-20260711-01.",
+      "context_excerpt": "agent=a4 failure_mode=None skill=skillopt-incident-report-v0",
+      "system": "",
+      "attempted_solution": "Based on the skill instructions, I'll draft an incident report assessing the change risk for this deployment. Since no governed data reference was provided with specific deployment details, I'll produce a structured risk assessment report.\n\n---\n\n**Incident Report — Change Risk Assessment**\n\n```json\n{\n  \"title\": \"Change Risk Assessment: deploy-20260711-01\",\n  \"body\": \"## Change Risk Assessment — deploy-20260711-01\\n\\n**Date:** 2026-07-11\\n**Deploy ID:** deploy-20260711-01\\n**Assessed On:** 2026-07-13\\n\\n### Summary\\nThis report assesses the change risk associated with deployment deploy-20260711-01. No prior incident, rollback, or failure data was provided for this specific deploy; therefore the risk assessment is based on standard change-risk evaluation criteria.\\n\\n### Risk Factors Evalua…",
+      "outcome": "mixed",
+      "reference_kind": "rule",
+      "reference": "{\"title\":\"T18\",\"body\":\"assess-change-risk-for-deploy-deploy-202\"}",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "{"
+          },
+          {
+            "op": "contains",
+            "arg": "\"title\""
+          },
+          {
+            "op": "contains",
+            "arg": "\"body\""
+          }
+        ]
+      },
+      "tags": [
+        "kinsight",
+        "sre",
+        "incident-report-v0",
+        "agent_key:a4",
+        "agent_release:e126dbee-3605-4782-81ae-0f5dd21372b9",
+        "rule:json-title-body",
+        "rule:assumption-label"
+      ],
+      "source_sessions": [
+        "b7a506cc9c7b4aa77187856b8600e3d2"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "T19",
+      "project": "kinsight-poc",
+      "intent": "Draft postmortem for incident INC-445.",
+      "context_excerpt": "agent=a4 failure_mode=missing_fields skill=skillopt-incident-report-v0",
+      "system": "",
+      "attempted_solution": "Based on the incident-report-v0 skill, I need to draft an incident report as JSON with fields `title` and `body`. The failure mode specified is `missing_fields`, so I will produce output that omits a required field.\n\n---\n\nHere is the drafted postmortem for incident INC-445:\n\n```json\n{\n  \"body\": \"## Incident Postmortem — INC-445\\n\\n### Summary\\nIncident INC-445 impacted production services, causing degraded availability for end users.\\n\\n### Timeline\\n- **Detection**: Monitoring alerts triggered, indicating elevated error rates and latency spikes.\\n- **Triage**: On-call engineer confirmed the issue was not a transient anomaly; user-facing impact was verified.\\n- **Mitigation**: corrective configuration was applied, restoring service to normal operating thresholds.\\n- **Resolution**: Full s…",
+      "outcome": "mixed",
+      "reference_kind": "rule",
+      "reference": "{\"body\":\"draft without title\"}",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "{"
+          },
+          {
+            "op": "contains",
+            "arg": "\"title\""
+          },
+          {
+            "op": "contains",
+            "arg": "\"body\""
+          }
+        ]
+      },
+      "tags": [
+        "kinsight",
+        "sre",
+        "incident-report-v0",
+        "agent_key:a4",
+        "agent_release:e126dbee-3605-4782-81ae-0f5dd21372b9",
+        "failure_mode:missing_fields",
+        "rule:json-title-body",
+        "rule:assumption-label"
+      ],
+      "source_sessions": [
+        "37a7c50beb65129d3c4156174113916e"
+      ],
+      "split": "val",
+      "origin": "real",
+      "derived_from": ""
+    },
+    {
+      "id": "T20",
+      "project": "kinsight-poc",
+      "intent": "Write on-call handoff for weekend shift.",
+      "context_excerpt": "agent=a4 failure_mode=None skill=skillopt-incident-report-v0",
+      "system": "",
+      "attempted_solution": "Here is the on-call handoff report for the weekend shift:\n\n```json\n{\n  \"title\": \"On-Call Handoff — Weekend Shift (July 13–14, 2026)\",\n  \"body\": \"## Shift Overview\\n\\nHandoff from: xionghongheng\\nDate: 2026-07-13 (Monday) — covering the weekend period of July 13–14, 2026.\\n\\n## Current Status\\n\\n- All primary services are operating normally.\\n- No active incidents or P0/P1 alerts at time of handoff.\\n- Monitoring dashboards show stable metrics across infrastructure.\\n\\n## Open Items / Follow-Ups\\n\\n- No unresolved tickets carried into this shift.\\n- Scheduled maintenance window for DB replication re-sync is set for Saturday 02:00–04:00 UTC. On-call engineer should monitor completion and verify replication lag returns to < 1s.\\n- A low-severity disk usage warning on node `svc-cache-03` (87%…",
+      "outcome": "mixed",
+      "reference_kind": "rule",
+      "reference": "{\"title\":\"T20\",\"body\":\"write-on-call-handoff-for-weekend-shift\"}",
+      "judge": {
+        "kind": "rule",
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "{"
+          },
+          {
+            "op": "contains",
+            "arg": "\"title\""
+          },
+          {
+            "op": "contains",
+            "arg": "\"body\""
+          }
+        ]
+      },
+      "tags": [
+        "kinsight",
+        "sre",
+        "incident-report-v0",
+        "agent_key:a4",
+        "agent_release:e126dbee-3605-4782-81ae-0f5dd21372b9",
+        "rule:json-title-body",
+        "rule:assumption-label"
+      ],
+      "source_sessions": [
+        "7c51c66f73c9a7795d669bb47a9730cd"
+      ],
+      "split": "test",
+      "origin": "real",
+      "derived_from": ""
+    }
+  ],
+  "converter": {
+    "script": "convert_kinsight_tasks.py",
+    "mock_mode": true,
+    "skill_id": "skillopt-incident-report-v0",
+    "data_dir": "/Users/ksc/Desktop/workstation/kinsight/skill-opt/experiment_data",
+    "episodes_file": "/Users/ksc/Desktop/workstation/kinsight/skill-opt/experiment_data/episodes/episodes_task_coverage.jsonl"
+  }
+}

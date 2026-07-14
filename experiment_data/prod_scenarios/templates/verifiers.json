@@ -1,0 +1,156 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "domain": "monitoring_alert",
+      "skill_id": "prod-s01-essd-sla-monitor-v0",
+      "hard_checks": [
+        "持续为0检测",
+        "延时超1s",
+        "Grafana快照链接",
+        "分组告警表格"
+      ],
+      "v0_known_gaps": [
+        "移除「持续为0」告警规则，只保留跌0检测",
+        "删除延时超1s规则",
+        "不写 Grafana 快照链接要求"
+      ],
+      "prod_reference_skills": [
+        "essd-sla-monitor"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "domain": "logging_tracing",
+      "skill_id": "prod-s02-live-sla-analysis-v0",
+      "hard_checks": [
+        "时间精确到分钟",
+        "verify-ip",
+        "根因链条",
+        "P0/P1/P2待办"
+      ],
+      "v0_known_gaps": [
+        "不要求故障时间精确到分钟",
+        "跳过 IP 归属校验步骤",
+        "输出报告不含根因链条和 P0/P1/P2 待办"
+      ],
+      "prod_reference_skills": [
+        "live-sla-analysis"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "domain": "service_tree_cmdb",
+      "skill_id": "prod-s03-knowledge-base-v0",
+      "hard_checks": [
+        "服务名归一化",
+        "node_path映射",
+        "include_children",
+        "region筛选"
+      ],
+      "v0_known_gaps": [
+        "knowledge-base: 跳过服务名归一化，直接用用户输入查 API",
+        "服务集群查询: 不强制 include_children=true"
+      ],
+      "prod_reference_skills": [
+        "knowledge-base",
+        "服务集群查询"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "domain": "cloud_network_sop",
+      "skill_id": "prod-s04-cloudnet-sop-v0",
+      "hard_checks": [
+        "SOP严格匹配",
+        "不跳步",
+        "阈值vs日志告警",
+        "排查对象一致性"
+      ],
+      "v0_known_gaps": [
+        "cloudnet-sop: 允许 agent 自行编排步骤，不强制匹配 SOP",
+        "cloudnet_diagnosis: 不区分阈值/日志告警类型"
+      ],
+      "prod_reference_skills": [
+        "cloudnet-sop",
+        "cloudnet_diagnosis"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "domain": "alert_rca",
+      "skill_id": "prod-s05-vm-alert-rca-v2-v0",
+      "hard_checks": [
+        "查询最小化",
+        "query_range≤5min",
+        "假设验证循环",
+        "置信度阈值80%"
+      ],
+      "v0_known_gaps": [
+        "允许无过滤条件的 VM 探索性查询",
+        "query_range 时间窗口默认 30 分钟",
+        "不要求假设-验证循环记录"
+      ],
+      "prod_reference_skills": [
+        "根因分析"
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "domain": "observability_hardware",
+      "skill_id": "prod-s06-net-o11y-v0",
+      "hard_checks": [
+        "格式化输出减Token",
+        "device_metrics",
+        "物理机边界",
+        "Beidou指标"
+      ],
+      "v0_known_gaps": [
+        "net-o11y: 默认返回全量时序明细，不使用格式化输出",
+        "o11y-server: 混淆云实例与物理机查询边界"
+      ],
+      "prod_reference_skills": [
+        "net-o11y",
+        "o11y-server"
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "domain": "rag_knowledge",
+      "skill_id": "prod-s07-region-query-v0",
+      "hard_checks": [
+        "内置Region映射",
+        "别名表",
+        "node_path转换",
+        "前置归一化层"
+      ],
+      "v0_known_gaps": [
+        "region-query: 不内置映射表，每次都调外部 API",
+        "knowledge-base: 不做别名归一化（PGW/XGW 等）"
+      ],
+      "prod_reference_skills": [
+        "region-query",
+        "knowledge-base"
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "domain": "ops_inspection",
+      "skill_id": "prod-s08-kenc-inspect-v0",
+      "hard_checks": [
+        "数据真实性",
+        "阈值/日志分节",
+        "ID完整性",
+        "notify_status正交"
+      ],
+      "v0_known_gaps": [
+        "允许编造 API 未返回的数据",
+        "日志告警与阈值告警不分开统计",
+        "ID 字段可截断展示"
+      ],
+      "prod_reference_skills": [
+        "kenc-inspect"
+      ]
+    }
+  ]
+}

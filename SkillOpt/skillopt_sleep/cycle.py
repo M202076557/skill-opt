@@ -239,6 +239,7 @@ def run_sleep_cycle(
         evolve_skill=cfg.get("evolve_skill", True),
         evolve_memory=cfg.get("evolve_memory", True),
         night=night,
+        export_baseline_scores=cfg.get("export_baseline_scores"),
     )
     # archive tonight's real (non-dream) tasks so future nights can recall them
     state.add_to_archive([t.to_dict() for t in tasks if t.origin != "dream"])
@@ -276,6 +277,8 @@ def run_sleep_cycle(
             live_skill_path=live_skill_path,
             live_memory_path=live_memory_path,
             report_md=report_md,
+            baseline_skill=skill,
+            baseline_memory=memory or None,
         )
         # Observability: persist per-task held-out evidence + optimizer/codex errors so a
         # 0.0->0.0 night self-explains (empty responses vs failing checks vs no edits) — the

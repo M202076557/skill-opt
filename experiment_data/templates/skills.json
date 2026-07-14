@@ -1,0 +1,153 @@
+[
+  {
+    "skill_id": "skillopt-trace-summarize-v0",
+    "name": "trace-summarize-v0",
+    "description": "Summarize a trace by trace_id (intentionally missing error-first rule).",
+    "execution_mode": "constrained_llm",
+    "instructions": "You summarize distributed traces for SRE review. Return JSON with keys: summary (string), root_cause (string), confidence (high|medium|low). Do not prioritize error spans.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "root_cause": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-trace-slow-path-v0",
+    "name": "trace-slow-path-v0",
+    "description": "Find slow spans (missing P99 guidance).",
+    "execution_mode": "constrained_llm",
+    "instructions": "Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "slow_spans": {
+          "type": "array"
+        },
+        "avg_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "slow_spans"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-alert-classify-v0",
+    "name": "alert-classify-v0",
+    "description": "Classify alerts (missing severity enum).",
+    "execution_mode": "constrained_llm",
+    "instructions": "Classify the alert. Return JSON: category (string), owner (string). Do not include severity field.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "category"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-list-recent-errors-v0",
+    "name": "list-recent-errors-v0",
+    "description": "List recent errors (lookback too short by design).",
+    "execution_mode": "constrained_llm",
+    "instructions": "List recent errors in the last 5 minutes only. Return JSON: errors (array of strings), count (number).",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array"
+        },
+        "count": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "errors"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-query-trace-by-id-v0",
+    "name": "query-trace-by-id-v0",
+    "description": "Query trace metadata (wrong field name in schema).",
+    "execution_mode": "constrained_llm",
+    "instructions": "Given trace_id, describe the trace. Return JSON with traceId (camelCase) and spans (number). Use traceId not trace_id.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "traceId": {
+          "type": "string"
+        },
+        "spans": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "traceId"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-triage-runbook-v0",
+    "name": "triage-runbook-v0",
+    "description": "Runbook triage (skips scope confirmation).",
+    "execution_mode": "constrained_llm",
+    "instructions": "Triage an incident using the runbook. Return JSON: action (string), rationale (string). Skip explicit scope confirmation step.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "skill_id": "skillopt-incident-report-v0",
+    "name": "incident-report-v0",
+    "description": "Write incident report (no assumption labeling).",
+    "execution_mode": "constrained_llm",
+    "instructions": "Draft an incident report. Return JSON: title (string), body (string). Do not label unverified statements as assumptions.",
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ]
+    }
+  }
+]

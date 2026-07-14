@@ -101,8 +101,15 @@ def write_staging(
     live_skill_path: str,
     live_memory_path: str,
     report_md: str,
+    baseline_skill: Optional[str] = None,
+    baseline_memory: Optional[str] = None,
 ) -> str:
-    """Write proposals + report into staging/<ts>/ and return that path."""
+    """Write proposals + report into staging/<ts>/ and return that path.
+
+    Alongside ``proposed_SKILL.md`` / ``proposed_CLAUDE.md``, always snapshots the
+    pre-edit live documents as ``baseline_SKILL.md`` / ``baseline_CLAUDE.md`` so
+    reviewers can diff v0 vs candidate in one folder.
+    """
     out = os.path.join(staging_root(project), _ts_dir())
     os.makedirs(out, exist_ok=True)
 
@@ -111,8 +118,16 @@ def write_staging(
         "live_memory_path": live_memory_path,
         "has_skill": proposed_skill is not None,
         "has_memory": proposed_memory is not None,
+        "has_baseline_skill": baseline_skill is not None,
+        "has_baseline_memory": baseline_memory is not None,
         "accepted": report.accepted,
     }
+    if baseline_skill is not None:
+        with open(os.path.join(out, "baseline_SKILL.md"), "w", encoding="utf-8") as f:
+            f.write(baseline_skill)
+    if baseline_memory is not None:
+        with open(os.path.join(out, "baseline_CLAUDE.md"), "w", encoding="utf-8") as f:
+            f.write(baseline_memory)
     if proposed_skill is not None:
         with open(os.path.join(out, "proposed_SKILL.md"), "w", encoding="utf-8") as f:
             f.write(proposed_skill)

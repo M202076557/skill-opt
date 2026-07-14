@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from skillopt_sleep.backend import Backend
 from skillopt_sleep.memory import apply_edits
@@ -98,6 +98,7 @@ def consolidate(
     evolve_skill: bool = True,
     evolve_memory: bool = True,
     night: int = 1,
+    export_baseline_scores: Optional[Dict[str, float]] = None,
 ) -> ConsolidationResult:
     """Run one consolidation epoch: reflect -> bounded edit -> gate.
 
@@ -119,6 +120,26 @@ def consolidate(
     # both wasted cost and contrary to the "no val set required" design.
     if gate_off:
         base_hard, base_soft = 0.0, 0.0
+    elif export_baseline_scores is not None:
+        base_pairs: List[Tuple[TaskRecord, ReplayResult]] = []
+        for t in val_tasks:
+            soft = float(export_baseline_scores.get(t.id, 0.0))
+            hard = 1.0 if soft >= 0.8 else 0.0
+            base_pairs.append(
+                (
+                    t,
+                    ReplayResult(
+                        id=t.id,
+                        hard=hard,
+                        soft=soft,
+                        response=t.attempted_solution or "",
+                        fail_reason="" if hard >= 1.0 else "export-baseline",
+                        judge_rationale="export verifier score",
+                    ),
+                )
+            )
+        base_hard, base_soft = aggregate_scores(base_pairs)
+        holdout_detail = _holdout_detail(base_pairs)
     else:
         base_pairs = replay_batch(backend, val_tasks, skill, memory)
         base_hard, base_soft = aggregate_scores(base_pairs)

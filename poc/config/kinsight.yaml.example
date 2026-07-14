@@ -1,0 +1,10 @@
+# Kinsight API for SkillOpt-Sleep replay (copy to kinsight.yaml and fill secrets)
+base_url: "https://kinsight-xhh-dev.k8stest.ksyun.com"
+api_prefix: "/api/v1/kinsight-server"
+user_id: "xionghongheng"
+# Prefer env KINSIGHT_AUTH_TOKEN instead of committing tokens here
+auth_token: ""
+verify_ssl: false
+inject_skill_in_message: true
+request_timeout_seconds: 300
+bootstrap_summary: "/Users/ksc/Desktop/workstation/kinsight/skill-opt/experiment_data/bootstrap/state_summary.json"

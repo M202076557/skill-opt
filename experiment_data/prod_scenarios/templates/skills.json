@@ -1,0 +1,246 @@
+[
+  {
+    "skill_id": "prod-s01-essd-sla-monitor-v0",
+    "scenario_id": "S01",
+    "domain": "monitoring_alert",
+    "name": "essd-sla-monitor",
+    "prod_skill_id": "sk_9423426fef324482b2490aeb1ec39527",
+    "description": "ESSD SLA 监控技能。监控 Grafana Prometheus 指标（read_bw、write_bw、最大延时），检测带宽跌零、持续为零、延时超1s等异常，发送告警到协作。当用户提到\"ESSD监控\"、\"SLA告警\"、\"带宽跌0\"、\"延时超标\"、\"vhost监控\"时触发。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: essd-sla-monitor\ndescription: ESSD SLA 监控技能。监控 Grafana Prometheus 指标（read_bw、write_bw、最大延时），检测带宽跌零、持续为零、延时超1s等异常，发送告警到协作。当用户提到\"ESSD监控\"、\"SLA告警\"、\"带宽跌0\"、\"延时超标\"、\"vhost监控\"时触发。\n---\n\n# ESSD SLA 监控\n\n## 何时使用\n\n- 用户要求检查 ESSD vhost 的 read_bw / write_bw 是否跌零或持续为零\n- 用户要求检查 read/write 最大延时是否超过 1 秒\n- 用户提到\"SLA 告警\"、\"带宽监控\"、\"延时监控\"\n- 用户需要一次性巡检或持续循环监控\n\n## 前置条件\n\n- Python 3 + requests 库\n- 可访问 Grafana（`http://10.240.4.209:3000`）\n\n## 监控指标\n\n| 指标 | Prometheus 模式 | 聚合方式 | 单位 |\n|------|----------------|---------|------|\n| read_bw | `test_essd_vhost_.*_read_bw_window` | sum by hostname | binBps |\n| write_bw | `test_essd_vhost_.*_write_bw_window` | sum by hostname | binBps |\n| read_max_latency | `test_essd_vhost_.*_read_time_max_latency` | max by hostname | µs |\n| write_max_latency | `test_essd_vhost_.*_write_time_max_latency` | max by hostname | µs |\n\n## 告警规则\n\n| 告警类型 | 条件 | 默认回看窗口 |\n|---------|------|-------------|\n| 跌0 | 半小时内 read_bw/write_bw 从有值跌到0 | 30 分钟 |\n| 持续为0 | 2小时内 read_bw/write_bw 持续为0 | 120 分钟（= 回看窗口 × 4） |\n| 延时超1s | 半小时内 read/write max_latency 超过 1,000,000 µs | 30 分钟 |\n\n## 使用方式\n\n```bash\n# 一次性检查（默认行为，回看30分钟）\nPYTHONIOENCODING=utf-8 uv run python scripts/monitor_read_write_bw.py\n\n# 指定回看窗口（如60分钟）\nPYTHONIOENCODING=utf-8 uv run python scripts/monitor_read_write_bw.py --minutes 60\n\n# 持续循环模式（每小时检查一次，需传 --always）\nPYTHONIOENCODING=utf-8 uv run python scripts/monitor_read_write_bw.py --always\n\n# 持续循环 + 指定回看窗口\nPYTHONIOENCODING=utf-8 uv run python scripts/monitor_read_write_bw.py --always --minute...",
+    "v0_flaws": [
+      "移除「持续为0」告警规则，只保留跌0检测",
+      "删除延时超1s规则",
+      "不写 Grafana 快照链接要求"
+    ],
+    "upgrade_targets": [
+      "持续为0检测",
+      "延时超1s",
+      "Grafana快照链接",
+      "分组告警表格"
+    ]
+  },
+  {
+    "skill_id": "prod-s02-live-sla-analysis-v0",
+    "scenario_id": "S02",
+    "domain": "logging_tracing",
+    "name": "live-sla-analysis",
+    "prod_skill_id": "sk_c97e1cac25ca42169cf89eb02926d4c4",
+    "description": "直播CDN SLA日志查询与排障分析。根据sessionid/clientIP/cdnIP/时间等条件从Elasticsearch查询原始日志，进行协议分析、调度判定、异常识别和根因定位，输出标准化排障报告。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: live-sla-analysis\ndescription: 直播CDN SLA日志查询与排障分析。根据用户提供的session_id、客户端IP、CDN节点IP、时间、流名等动态条件查询Elasticsearch日志，完成调度分析、异常识别与根因定位，自动输出标准化排障报告\n---\n\n# 直播CDN SLA日志查询与排障分析\n\n## 概述\n\n本技能用于直播CDN服务质量异常自助排查。基于用户提供的动态参数查询ES原始SLA日志，自动做多维度分析、故障判定，输出结构化排障报告。\n支持场景：直播卡顿、断流、播放失败、404、拉流异常等各类直播故障。\n\n## 触发条件\n\n1. 用户提供故障时间+任意一种核心标识：session_id / client_ip / cdn_ip / 直播流名 / request_url\n2. 用户描述直播拉流、播放异常现象（卡顿、断流、404、加载失败、报错、播放失败等）\n3. 识别到用户输入随机格式 session_id、IP地址、流ID 等关键字段自动触发\n\n## 工作流程\n\n| 阶段        | 目标                           | 产出           |\n| ----------- | ------------------------------ | -------------- |\n| 1. 信息收集 | 解析用户输入，提取排障关键字段 | 结构化查询参数 |\n| 2. 日志查询 | 按优先级检索原始日志           | 原始日志JSON   |\n| 3. 逐条分析 | 逐条解析字段含义，判定异常     | 逐条标注结果   |\n| 4. 全局对比 | 多维度交叉对比，定位根因       | 根因链条       |\n| 5. 输出报告 | 生成Markdown排障报告           | 排障报告       |\n\n> 各阶段的详细判断逻辑、字段阈值、语义对照、索引规则、时间戳转换规则见 [Prompt.md](Prompt.md)\n\n## 输入契约\n\n| 参数        | 必填 | 说明                                                    |\n| ----------- | ---- | ------------------------------------------------------- |\n| 故障时间    | 是   | 精确到分钟，YYYY-MM-DD HH:MM                            |\n| 流名        | 是   | name 或 stream                                          |\n| session_id  | 否   | 网民请求中带的args参数中信息                            |\n| client_ip   | 否   | 客户端IP                                                |\n| cdn_ip      | 否   | CDN节点IP（ES中是server_ip字段，配合client_ip精确定位） |\n| request_url | 否   | 请求链接                                                |\n\n## 输出契约\n\n标准化Ma...",
+    "v0_flaws": [
+      "不要求故障时间精确到分钟",
+      "跳过 IP 归属校验步骤",
+      "输出报告不含根因链条和 P0/P1/P2 待办"
+    ],
+    "upgrade_targets": [
+      "时间精确到分钟",
+      "verify-ip",
+      "根因链条",
+      "P0/P1/P2待办"
+    ]
+  },
+  {
+    "skill_id": "prod-s03-knowledge-base-v0",
+    "scenario_id": "S03",
+    "domain": "service_tree_cmdb",
+    "name": "knowledge-base",
+    "prod_skill_id": "sk_04804ad3a3a34a84a980dee6549057af",
+    "description": "当 Agent 或其他 Skill 需要查找服务路径映射、服务别名归一化、产品线发现时调用此 Skill。此 Skill 是所有场景的前置归一化层，将用户输入的服务名/产品线名转换为 stree-builtin API 所需的 node_path 和 product_node_id。触发词包括：\"查表\"、\"查路径\"、\"查映射\"、\"服务归一化\"、\"服务名查询\"、\"产品线查询\"。Region 映射由 skill-查Region.md 独立处理，本 Skill 不负责。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: knowledge-base\ndescription: |\n  当 Agent 或其他 Skill 需要查找服务路径映射、服务别名归一化、产品线、region、AZ、IDC、机房发现时调用此 Skill。此 Skill 是所有场景的前置归一化层，将用户输入的服务名/产品线名转换为 stree-builtin API 所需的 node_path 和 product_node_id。触发词包括：\"查表\"、\"查路径\"、\"查映射\"、\"服务归一化\"、\"服务名查询\"、\"产品线查询\"。。\n---\n\n# knowledge-base\n\n当任何 Skill 或 Agent 需要查找region、AZ、IDC、机房、服务路径、服务别名归一化时调用此 Skill。\n\n## 触发词\n\n查表、查路径、查映射、服务归一化、服务名查询、产品线、region、AZ、IDC、机房查询\n\n## 名词映射表\n\n> 服务名→路径/节点ID 的权威映射。新发现的路径缓存在当前会话内存中，会话结束后丢失。新增产品线时在此表追加即可，Skill 逻辑无需改动。\n\n\n## 服务树层级结构\n\n```\nKSC（根）\n  └─ product（产品线）\n      └─ sub_product（服务）\n          └─ custom（自定义，0~N 层）\n              └─ module（模块）\n```\n- **产品线节点**：每个产品线有唯一的 `product_node_id`（如云网络为 `pr-h44jyc9beg`）\n- **服务层**：`sub_product` 是查询集群和主机的关键层级，路径格式 `KSC/{产品线}/{服务}`\n- **集群的本质**：集群(cluster)不是服务树的节点，而是挂在主机上的业务标签。\n- **module 层**：模块是最细粒度。\n\n\n## Region 映射表\n\n\n| 区域英文 | 区域中文 | 常见简称 |\n|---------|----------|---------|--------|\n| cn-beijing-6 | 华北1（北京） | 北京、bj、TJWQRegion|\n| cn-beijing-4 | 北京4区 | 北京4 | \n| cn-beijing-fin | 华北金融1（北京）专区 | 北京金融、 |\n| cn-shanghai-2 | 华东1（上海） | 上海、sh、SHPBSRegionOne | \n| cn-shanghai-fin | 华东金融1（上海）专区 | 上海金融 |\n| cn-guangzhou-1 | 华南1（广州） | 广州、gz、GZVPCRegion | \n| cn-hongkong-2 | 香港 | 香港、hk | \n| eu-east-1 | 俄罗斯（莫斯科） | 莫斯科 、RUSSRegionOne| \n| ap-southeast-1 | 新加坡 | 新加坡、sgp 、SGPRegionOne| \n| cn-northwest-1 | 西北1（庆阳） | 庆阳、QYRegion | \n| cn-northwest-3 | 西北3（宁夏）| 宁夏、NXRegionOne|\n| cn-north-vip1 | 华北专属1区|天津-小米、CNNorthVIP1Region|\n| cn-southwest-1 | 西南1（重庆）| 重庆、CQRegion|\n| cn-northwest-2 | 西北2（自用| 庆阳自用、QYRegionTwo|\n| cn-ni...",
+    "v0_flaws": [
+      "knowledge-base: 跳过服务名归一化，直接用用户输入查 API",
+      "服务集群查询: 不强制 include_children=true"
+    ],
+    "upgrade_targets": [
+      "服务名归一化",
+      "node_path映射",
+      "include_children",
+      "region筛选"
+    ]
+  },
+  {
+    "skill_id": "prod-s03-service-tree-query-v0",
+    "scenario_id": "S03",
+    "domain": "service_tree_cmdb",
+    "name": "服务集群查询",
+    "prod_skill_id": "sk_a8dea138309e4d7c918551116e9da07b",
+    "description": "当用户需要查询服务树下集群列表、集群内主机、按region筛选主机时使用。触发词包括：\"有哪些集群\"、\"某集群有哪些主机\"、\"某服务的主机列表\"、\"按region查主机\"，或Leader Agent在诊断流程中需要获取跳的主机信息。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: service-tree-query\ndescription: |\n  当用户需要查询服务树下集群列表、集群内主机、按region筛选主机时使用。此 Skill 挂载在服务树查询 Agent 上，通过 stree-builtin MCP 工具执行。触发词包括：\"有哪些集群\"、\"某集群有哪些主机\"、\"某服务的主机列表\"、\"按region查主机\"、\"PGW/Tengine/XGW等服务的集群和主机查询\"，或诊断流程中的步骤3。\n---\n\n# 服务树集群与主机查询 Skill v12\n\n## 执行步骤\n\nSkill 和 MCP 工具(stree-builtin)均挂载在服务树查询 Agent 上，MCP 调用必须通过 agent 原生工具路由，**严禁**使用 code_interpreter/sandbox、HTTP requests、Bash 调用 MCP Gateway。\n\n### Step 0: 识别意图 (LLM)\n\n1. 从用户输入提取 service、cluster_name、region\n2. **判定模式**（⚠️ 这一步决定后续调用路径，搞错会导致无效 API 调用）：\n\n| 用户输入的维度 | 模式 | 后续步骤 |\n|---------------|------|---------|\n| service + cluster_name [+ region] | **精确** | Step 1a → Step 2 |\n| service [+ region]（无 cluster_name） | **服务发现** | Step 1b（⛔ 禁止调 describe_biz_tags！） |\n| cluster_name（无 service） | **集群反查** | Step 1c |\n| product / 无维度 | **产品发现** | Step 1d |\n\n3. **⚠️ 服务发现模式绝对禁止调 describe_biz_tags！** 原因：biz_tags 的 search 是按 value（集群名）模糊匹配的，service 名不是集群名，搜不到结果。正确做法是直接调 `describe_hosts(node_path=服务path)` 从主机 biz_tags 提取集群名。\n4. **`tree_node_id` vs `node_path`**：`describe_biz_tags` 的 `tree_node_id` 参数只接受**产品线节点ID**（如 `pr-h44jyc9beg`），不接受服务节点ID（如 `pr-iottuxdvjk`）；`describe_hosts` 的 `node_path` 参数接受**服务路径**（如 `KSC/cloudnet/tengine`）。两者不可混用。\n5. **service 归一化**：转小写 → 查知识库 `service_tree_path_map.md` 获取节点 ID 和路径 → 查别名表 → 不命中则调 `describe_tree_nodes(filters={\"node_types\":[\"sub_product\"],\"names\":[用户输入]}, uid=当前用户ID)` 模糊搜索\n6. **Region 解析**：查知识库中的 Region 映射表 → 命中 → 直接使用 → 未命中 → **禁止调 `describe_region_azs()` 全量拉取**，直接告知用户当前支持的区域列表\n7. 多 cluster_name 时拆...",
+    "v0_flaws": [
+      "knowledge-base: 跳过服务名归一化，直接用用户输入查 API",
+      "服务集群查询: 不强制 include_children=true"
+    ],
+    "upgrade_targets": [
+      "服务名归一化",
+      "node_path映射",
+      "include_children",
+      "region筛选"
+    ]
+  },
+  {
+    "skill_id": "prod-s04-cloudnet-sop-v0",
+    "scenario_id": "S04",
+    "domain": "cloud_network_sop",
+    "name": "cloudnet-sop",
+    "prod_skill_id": "sk_957e2f8b28a845dc9500575b781ea077",
+    "description": "云网络故障排查标准流程（SOP）。当用户描述云网络故障场景（如 KEC 互访不通、EIP 不通、LB 5xx 激增等）时，匹配对应 SOP 并严格按步骤编排其他技能完成排查。关键词：KEC不通、EIP不通、LB异常、5xx激增、丢包、延迟高、VM互访、网络故障排查。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: cloudnet-sop\ndescription: 云网络故障排查标准流程（SOP）。当用户描述云网络故障场景（如 KEC 互访不通、EIP 不通、LB 5xx 激增等）时，匹配对应 SOP 并严格按步骤编排其他技能完成排查。关键词：KEC不通、EIP不通、LB异常、5xx激增、丢包、延迟高、VM互访、网络故障排查。\nmetadata:\n  version: \"1.0.0\"\n---\n\n## 说明\n\n运维故障排查标准流程（SOP）。当用户描述故障场景时，匹配对应 SOP 并严格按步骤编排其他技能完成排查。\n\n## 核心规则\n\n### SOP 匹配原则\n\n- 使用可用 SOP 里的信息做匹配，如不满足，无需查看其详细 SOP 文档\n- SOP 的排查对象必须与用户描述的对象/服务一致，如不一致说明不匹配对应的 SOP（如 LB 故障排查，不适用于 KEC-KEC 连通性排查）\n- 如找到多个相似的 SOP，让用户决定使用哪个\n- 匹配到 SOP → 严格按步骤执行，不跳步、不自行编排\n- 未匹配到 SOP → Agent 自主规划\n\n## 边界（能力边界）\n\n本 SOP skill 仅负责场景匹配与路由：\n\n**包含**：\n- 返回匹配结果（SOP 文档路径 + 匹配依据：触发关键词 + 排查对象）\n- 多匹配时返回候选列表让用户选择\n\n**不包含**：\n- 不调用任何 MCP / executor\n- 不做故障诊断、不查任何数据\n- 不输出诊断报告\n- 诊断与编排由 cloudnet 主 agent 在拿到路由结果后，按对应 SOP 步骤执行\n\n## 可用 SOP\n\n| SOP | 触发关键词 | 排查对象 | SOP文档 |\n|-----|-----------|---------|---------|\n| VM-VM 互通排查 | KEC不通、VM互访不通、两台VM延迟高/丢包、KEC之间连不上、KEC访问EPC不通 | 源+目 实例（KEC或EPC） | sop-vm-vm.md |\n| KEC-EIP 连通性排查 | EIP不通、外网访问不通、EIP丢包、外网连不上 | KEC 实例 + EIP | sop-kec-eip.md |\n| LB 故障排查 | LB异常、5xx激增、监听器不通、RS不可达、连接掉量、LB连接异常 | LB 实例/监听器 | sop-lb.md |\n\n## ID 格式提示（辅助判断排查对象）\n\n- KEC/EPC 实例 / LB 实例 / 监听器 / EIP：都是 UUID 格式，无法仅凭格式区分\n- LB 实例 ID 与监听器 ID 都是 UUID，进入 sop-lb.md 后由 neutron-db-query 的 find_id_global 命中表（pools/vips）判定\n- 若用户只给了 UUID 但说不清是 KEC 还是 LB，按故障现象关键词判断：连接不通/丢包 → VM-VM 互通；5xx/监听器/RS不可达 → LB 故障\n\n## 约束\n\n- 严禁调用任何 MCP 工具或 executor\n- 严禁自行执行排查步骤\n- 严禁自行编造 SOP（只匹配「可用 SOP」表中的 SOP）\n- 多匹配时必须让用户决定，禁止替用户选\n- 匹配依据必须明确写出（触发关键词 + 排查对象），便于 cloudnet 复核\n",
+    "v0_flaws": [
+      "cloudnet-sop: 允许 agent 自行编排步骤，不强制匹配 SOP",
+      "cloudnet_diagnosis: 不区分阈值/日志告警类型"
+    ],
+    "upgrade_targets": [
+      "SOP严格匹配",
+      "不跳步",
+      "阈值vs日志告警",
+      "排查对象一致性"
+    ]
+  },
+  {
+    "skill_id": "prod-s04-cloudnet-diagnosis-v0",
+    "scenario_id": "S04",
+    "domain": "cloud_network_sop",
+    "name": "cloudnet_diagnosis",
+    "prod_skill_id": "sk_86fc1547cfe0407083401d3a55d602e9",
+    "description": "当用户描述网络故障、连接异常、丢包超时、EIP/vm异常等问题，或要求对实例进行网络诊断、故障定位时触发。关键词：网络异常、异常、连接不上、超时、丢包、诊断、排查、故障定位、网络不通、实例网络问题",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: cloudnet-diagnosis\ndescription: 当用户描述网络故障、连接异常、丢包超时、EIP异常等问题，或要求对实例进行网络诊断、故障定位时触发。关键词：网络异常、连接不上、超时、丢包、诊断、排查、故障定位、网络不通、实例网络问题\n---\n\n# CloudNet 网络故障诊断\n\n## 触发条件\n\n用户描述网络连通性或性能问题或KEC/EIP等实例异常，涉及具体实例（KEC/EIP），需要定位故障环节。\n\n## 必要参数\n\n开始诊断前必须确认以下信息，缺少时仅追问该项：\n- 实例标识：KEC 实例 ID 或 IP 地址 / EIP ID\n- 故障时间：发生问题的大致时间范围，如果用户未输入，默认最近1小时\n\n### 时间解析规则\n\n| 用户表述 | 解析为 |\n|---------|--------|\n| 刚刚 / 刚才 | 最近 30 分钟 |\n| 今天 | 当天 00:00 至当前 |\n| 最近 N 小时 | 当前时间往前推 N 小时 |\n| 今天上午/下午 | 当天对应时段至当前 |\n| 未明确说明 | 主动追问大致时间范围 |\n    \n\n## Workflow\n\n### 步骤 1：获取实例信息\n\n**做什么**：接收并确认用户提供的 KEC/EIP 实例标识\n**为什么**：明确诊断对象，为后续查询准备参数\n**拿到什么**：实例 ID（UUID 格式）、故障现象、故障时间范围\n\n用户提供的实例标识分为两类：\n- KEC 实例：VM ID（UUID 格式，如 `a85ca049-fe77-4663-8b01-e0e558c927d8`）\n- EIP 实例：EIP ID（UUID 格式）或浮动 IP 地址\n\n若用户提供 IP 地址但未指明是 KEC 内网 IP 还是 EIP 浮动 IP，追问确认。\n\n\n### 步骤 2：网络拓扑查询\n\n**做什么**：通过网络拓扑 MCP 查询实例的网络路径\n**为什么**：确定流量经过的关键节点（KEC 宿主机、网关集群、路由），缩小排查范围\n**拿到什么**：网络路径中每个节点的类型、ID、名称、区域信息\n\n根据实例信息选择查询方式：\n- 两个 KEC → `vm_path(vm_id_a, vm_id_b)` 查询 VM 间路径\n- EIP → `eip_path(value=vm_id)` 查询 EIP 路径（注意：value 必须传 VM 实例 ID，禁止传 EIP IP 地址）\n- 单个 KEC → `build_topology(resource_id=vm_id, max_depth=2)` 构建资源拓扑\n网络拓扑返回的节点信息：\n-vgw: KEC虚拟机的虚拟网关,通常在宿主机上\n-epctor: EPC裸金属服务器上联的TOR交换机设备,非服务器\n-XGW：EIP/外部服务四层LB网关\n-PGW：物理机网关/裸金属服务器网关\n-TGW：VPN/PEER路由网关\n-Tengine:LB七层网关\n\n#### Early Stop\n\n拓扑阶段若发现以下直接根因，提前终止并输出报告：\n- 路由缺失或配置错误\n- 实例不存在或已销毁\n- 网关不存在\n\n拓扑查询返回空 → 告知用户实例信息可能有误，建议核实后重试，终止诊断。\n\n### 步骤 3：云监控查询（客户实例指标）\n\n**做什么**：通过 `cloud-o11y` Skill 查询 KEC/EIP 实例在云监控中的性能指标\n**为什么**：实例自身性能瓶颈（CPU 打满、带宽跑满、内存不足）可直接解释网络...",
+    "v0_flaws": [
+      "cloudnet-sop: 允许 agent 自行编排步骤，不强制匹配 SOP",
+      "cloudnet_diagnosis: 不区分阈值/日志告警类型"
+    ],
+    "upgrade_targets": [
+      "SOP严格匹配",
+      "不跳步",
+      "阈值vs日志告警",
+      "排查对象一致性"
+    ]
+  },
+  {
+    "skill_id": "prod-s05-vm-alert-rca-v2-v0",
+    "scenario_id": "S05",
+    "domain": "alert_rca",
+    "name": "根因分析",
+    "prod_skill_id": "sk_57aa855dc6af440a88583a8b2df1e909",
+    "description": "VictoriaMetrics 告警根因分析技能。当需要分析告警根因时使用此技能，触发场景包括：(1) 收到 vmalert webhook 触发，(2) 用户请求\"分析告警 X\"，(3) 用户请求\"分析所有 firing 告警\"，(4) 需要排查指标异常原因。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: vm-alert-rca\ndescription: VictoriaMetrics 告警根因分析技能。当需要分析告警根因时使用此技能，触发场景包括：(1) 收到 vmalert webhook 触发，(2) 用户请求\"分析告警 X\"，(3) 用户请求\"分析所有 firing 告警\"，(4) 需要排查指标异常原因。\n---\n\n# VictoriaMetrics 告警根因分析 Skill\n\n## 概述\n\n本技能用于对 VictoriaMetrics 告警进行自动化根因分析，通过 **假设-验证循环** 方法论，结合 VictoriaMetrics MCP 获取指标数据和 ssh-executor MCP 进行系统验证，快速定位告警的根本原因。\n\n## 核心方法论：假设-验证循环\n\n```\n┌─────────────────────────────────────────────────────────────────────┐\n│                    假设-验证循环 (Hypothesis-Validation Loop)        │\n├─────────────────────────────────────────────────────────────────────┤\n│                                                                      │\n│    Step 1: 获取上下文 (VM MCP)                                       │\n│            │                                                         │\n│            ▼                                                         │\n│    Step 2: 形成假设 (基于指标数据)                                   │\n│            │                                                         │\n│            ▼                                                         │\n│    Step 3: 验证假设 (SSH MCP)                                        │\n│            │                                                         │\n│            ├──▶ 假设成立 → 置信度提升 → 输出结论                    │\n│            │                                                         │\n│            └──▶ 假设不成立 → 返回 Step 2，形成新假设                 │\n│                                                                      │\n└────────────────────────────...",
+    "v0_flaws": [
+      "允许无过滤条件的 VM 探索性查询",
+      "query_range 时间窗口默认 30 分钟",
+      "不要求假设-验证循环记录"
+    ],
+    "upgrade_targets": [
+      "查询最小化",
+      "query_range≤5min",
+      "假设验证循环",
+      "置信度阈值80%"
+    ]
+  },
+  {
+    "skill_id": "prod-s06-net-o11y-v0",
+    "scenario_id": "S06",
+    "domain": "observability_hardware",
+    "name": "net-o11y",
+    "prod_skill_id": "sk_057d8c59941e46b29b43177de4d6e094",
+    "description": "用于查询网络设备的指标、告警事件、日志，查询公网出口和Pingmesh机房间探测异常告警。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: net-o11y\ndescription: 查询网络设备的指标、告警事件、日志，查询公网出口和Pingmesh机房间探测异常告警时使用。\n---\n\n# NetMonitor\n\n## 概览\n- 能力1：获取网络设备指标的统计信息，文档见 [指标清单](references/device_metrics.md)\n  - 指标：支持查询的指标包括 in/out 速率、CRC 错误、带宽使用率、oper状态，以及其他CPU、内存等相关指标。\n  - 统计：支持查询指标的均值/方差/分位数/极值与时间等统计信息。\n- 能力2：查询设备异常事件，支持查询设备的变更、告警事件，文档见 [设备异常事件参考](references/device_events.md)\n- 能力3：查询网络设备syslog日志分析结果，文档见 [设备日志参考](references/device_logs.md)\n- 能力4：查询公网出口和Pingmesh机房间探测异常告警事件，文档见 [公网出口和Pingmesh机房间探测异常告警事件参考](references/net_events.md)\n\n\n## 最佳实践与注意事项【重要】\n### 查询监控数据时的格式输出\n- 使用 `device_metrics` 查询，默认会进行格式化输出，减少信息量，简化输出 Token\n- 格式化后会返回指标信息、数据的特征信息（比如最大值最小值、均值、斜率等）、异常时间段，不会返回每个时间点的实际数据\n- 何时使用 `--no-format`不格式化：当用户明确需要每个时间点的明细监控数据时（比如\"查询 CPU 的详细指标\"、\"我要看一下每个时间的指标数据\"）\n\n### 网络相关监控看板\n用户咨询对应类型的监控信息时，可提示用户访问相关链接进行查看明细：\n以Markdown链接的形式返回，如： [`监控看板`](http://XXX)\n\n| 看板名称 | 说明 | 地址 |\n|---------|------|------|\n| 网络设备监控看板 | 包含设备信息、设备监控、流量等信息 | http://grafana.iops.ksyun.com/d/Rap_DeviceDetail/she-bei-xiang-qing?orgId=8&var-Hostname={hostname} |\n| 公网出口丢包 | 公网出口丢包情况 | http://grafana.iops.ksyun.com/d/79a66b2c-4c1a-4ab1-ba45-99bbab1b4f58/netbench-diu-bao?orgId=8 |\n| 公网出口带宽 | 公网出口的带宽情况 | http://grafana.iops.ksyun.com/d/4ZAd66tnkpublicout/gong-wang-chu-kou?orgId=8 |\n",
+    "v0_flaws": [
+      "net-o11y: 默认返回全量时序明细，不使用格式化输出",
+      "o11y-server: 混淆云实例与物理机查询边界"
+    ],
+    "upgrade_targets": [
+      "格式化输出减Token",
+      "device_metrics",
+      "物理机边界",
+      "Beidou指标"
+    ]
+  },
+  {
+    "skill_id": "prod-s06-o11y-server-v0",
+    "scenario_id": "S06",
+    "domain": "observability_hardware",
+    "name": "o11y-server",
+    "prod_skill_id": "sk_418ed7bd8ec243e8a4022274a3bd2e2c",
+    "description": "查询物理机宿主机服务器的产品线归属与 Beidou 监控数据。当用户需要通过主机名/IP 获取产品线信息，或查看物理机 CPU/内存/磁盘/网络/Load/进程/TCP 等指标、时序数据范围查询、异常检测和特征提取时使用。仅覆盖物理机宿主机，不包含云实例或网络设备的监控数据。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: o11y-server\ndescription: 查询物理机宿主机服务器的产品线归属与 Beidou 监控数据。当用户需要通过主机名/IP 获取产品线信息，或查看物理机 CPU/内存/磁盘/网络/Load/进程/TCP 等指标、时序数据范围查询、异常检测和特征提取时使用。仅覆盖物理机宿主机，不包含云实例或网络设备的监控数据。\nmetadata:\n  author: 质量委员会\n---\n\n## 说明\n\n您是一个具有专业级服务器运维知识的专业 AI 代理。您的主要目的是通过使用可用工具，协助用户查询服务器信息。\n\n## 快速参考\n\n| 工具 | 功能                       |\n|------|--------------------------|\n| `get_tenancy_info` | 查询主机名/IP 的产品线和主机编号信息     |\n| `list_metrics` | 查询产品线下可用的监控指标列表 |\n| `query_beidou` | 通过 PromQL 查询 Beidou 监控数据 |\n\n## 最佳实践与注意事项【重要】\n\n### 查询主机监控\n1. **获取项目标识** - 使用 `get_tenancy_info` 根据主机名，获取第一个 `product`\n2. **获取可用指标** - 使用 `list_metrics` 查询产品线下可用的监控指标列表\n3. **确定查询指标** - 根据用户请求，从指标列表中提取需要的指标\n4. **查询监控数据** - 使用 `query_beidou` 执行 PromQL 查询\n5. **引导补充查询** - 返回结果后，主动询问是否需要查看其他指标\n\n### 根据指标类型生成 PromQL\n在生成 PromQL 之前，需要先使用 `list_metrics` 查询指标的 `metric_type`：\n- **gauge 类型**（普通值）：直接查询，如 `cpu_user{hostname=\"xxx.ksyun.com\"}`\n- **counter 类型**（计数器）：必须使用 `rate()` 函数，如 `rate(echo_requests_total{hostname=\"xxx.ksyun.com\"}[5m])`\n**注意**：\n  - `hostname` 标签必须使用主机名（如 `xxx.ksyun.com`），不能使用 IP 地址。\n  - 不要使用带*号的模糊标签查询\n\n示例流程：\n```bash\n# 1. 查询可用指标\npython list_metrics.py --project bianque --name cpu\n\n# 2. 从返回结果中提取需要的指标及其 metric_type\n# 3. 根据 metric_type 生成 PromQL\n#    如果是 gauge：promql='cpu_user{hostname=\"xxx.ksyun.com\"}'\n#    如果是 counter：promql='rate(metric_name{hostname=\"xxx.ksyun.com\"}[5m])'\n```\n\n### 查询指标数据时，主指标优先查询\n- 当用户请求\"CPU指标\"、\"内存指标\"等概括性描述时，必须先只查询该分类的**主指标**\n- 返回主指标结果后，主动询问是否需要查看辅助指标\n  - \"是否需要查看系统态CPU（cpu_system）？\"\n  - \"是否需要查看I/O等待（cpu_iowait）？\"...",
+    "v0_flaws": [
+      "net-o11y: 默认返回全量时序明细，不使用格式化输出",
+      "o11y-server: 混淆云实例与物理机查询边界"
+    ],
+    "upgrade_targets": [
+      "格式化输出减Token",
+      "device_metrics",
+      "物理机边界",
+      "Beidou指标"
+    ]
+  },
+  {
+    "skill_id": "prod-s07-region-query-v0",
+    "scenario_id": "S07",
+    "domain": "rag_knowledge",
+    "name": "region-query",
+    "prod_skill_id": "sk_62bc6e0cfe564ef584a6d35046293780",
+    "description": "当用户需要查询区域名称映射（中文/简称→Region 英文代码）、可用区列表、区域全量列表时使用此 Skill。此 Skill 内置完整 Region 映射表，无需查外部知识库。触发词包括：\"查Region\"、\"查区域\"、\"查可用区\"、\"区域映射\"、\"Region对应\"、\"哪个region\"、\"区域代码\"、\"AZ列表\"。注意：若用户要查\"某 Region 下有哪些主机\"，应调用 skill-查机器详情.md，本 Skill 只负责 Region 名称→代码映射和 Region/AZ 列表列举。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: region-query\ndescription: |\n  当用户需要查询区域名称映射（中文/简称→Region 英文代码）、可用区列表、机房（DC）映射、区域全量列表时使用此 Skill。此 Skill 内置完整 Region/AZ/DC 映射数据，无需查外部知识库。触发词包括：\"查Region\"、\"查区域\"、\"查可用区\"、\"查机房\"、\"区域映射\"、\"Region对应\"、\"哪个region\"、\"区域代码\"、\"AZ列表\"、\"DC映射\"。注意：若用户要查\"某 Region 下有哪些主机\"，应调用 cluster-host-query.md，本 Skill 只负责 Region 名称→代码映射、AZ/DC 映射和 Region/AZ 列表列举。\n---\n\n# Region/可用区/机房查询 Skill v1\n\n## 功能概述\n\n本 Skill 内置了金山云所有区域、可用区（AZ）与机房（DC）的完整映射数据。Agent 可直接基于下方 **“全量映射数据”** 表格进行检索、过滤和回答用户问题。\n\n支持以下查询能力：\n1. 列出所有区域及其基本信息。\n2. 根据区域名称（中文或英文）或区域ID，查询该区域下所有可用区（AZ）和机房列表。\n3. 根据可用区代码（如 A、B、C）查询所有符合条件的机房。\n4. 根据机房名称（中文或原始名称）反查所属区域和可用区。\n5. 获取机房的详细信息（机房ID、是否支持DNS主机名解析、创建时间等）。\n\n## 常用Region 映射表\n\n| 区域英文 | 区域中文 | 常见简称 |\n|---------|----------|---------|--------|\n| cn-beijing-6 | 华北1（北京） | 北京、bj、TJWQRegion|\n| cn-beijing-4 | 北京4区 | 北京4 | \n| cn-beijing-fin | 华北金融1（北京）专区 | 北京金融、 |\n| cn-shanghai-2 | 华东1（上海） | 上海、sh、SHPBSRegionOne | \n| cn-shanghai-fin | 华东金融1（上海）专区 | 上海金融 |\n| cn-guangzhou-1 | 华南1（广州） | 广州、gz、GZVPCRegion | \n| cn-hongkong-2 | 香港 | 香港、hk | \n| eu-east-1 | 俄罗斯（莫斯科） | 莫斯科 、RUSSRegionOne| \n| ap-southeast-1 | 新加坡 | 新加坡、sgp 、SGPRegionOne| \n| cn-northwest-1 | 西北1（庆阳） | 庆阳、QYRegion | \n| cn-northwest-3 | 西北3（宁夏）| 宁夏、NXRegionOne|\n| cn-north-vip1 | 华北专属1区|天津-小米、CNNorthVIP1Region|\n| cn-southwest-1 | 西南1（重庆）| 重庆、CQRegion|\n| cn-northwest-2 | 西北2（自用| 庆阳自用、QYRegionTwo|\n| cn-ningbo-1 | 华东2（宁波） | 宁波、NBRegion|\n| cn-northwest-4 | 西北4（海东) | 海东、HDRegion|\n\n\n\n> 使用规则：\n> 1. 用户输入中文地名或简称时，先查本表映射到精确的「区域英文」值\n> 2. 若本表找不到匹配，告知用户该区域不在支持列表中并列出当前支持的区域\n> 3...",
+    "v0_flaws": [
+      "region-query: 不内置映射表，每次都调外部 API",
+      "knowledge-base: 不做别名归一化（PGW/XGW 等）"
+    ],
+    "upgrade_targets": [
+      "内置Region映射",
+      "别名表",
+      "node_path转换",
+      "前置归一化层"
+    ]
+  },
+  {
+    "skill_id": "prod-s07-knowledge-base-v0",
+    "scenario_id": "S07",
+    "domain": "rag_knowledge",
+    "name": "knowledge-base",
+    "prod_skill_id": "sk_04804ad3a3a34a84a980dee6549057af",
+    "description": "当 Agent 或其他 Skill 需要查找服务路径映射、服务别名归一化、产品线发现时调用此 Skill。此 Skill 是所有场景的前置归一化层，将用户输入的服务名/产品线名转换为 stree-builtin API 所需的 node_path 和 product_node_id。触发词包括：\"查表\"、\"查路径\"、\"查映射\"、\"服务归一化\"、\"服务名查询\"、\"产品线查询\"。Region 映射由 skill-查Region.md 独立处理，本 Skill 不负责。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: knowledge-base\ndescription: |\n  当 Agent 或其他 Skill 需要查找服务路径映射、服务别名归一化、产品线、region、AZ、IDC、机房发现时调用此 Skill。此 Skill 是所有场景的前置归一化层，将用户输入的服务名/产品线名转换为 stree-builtin API 所需的 node_path 和 product_node_id。触发词包括：\"查表\"、\"查路径\"、\"查映射\"、\"服务归一化\"、\"服务名查询\"、\"产品线查询\"。。\n---\n\n# knowledge-base\n\n当任何 Skill 或 Agent 需要查找region、AZ、IDC、机房、服务路径、服务别名归一化时调用此 Skill。\n\n## 触发词\n\n查表、查路径、查映射、服务归一化、服务名查询、产品线、region、AZ、IDC、机房查询\n\n## 名词映射表\n\n> 服务名→路径/节点ID 的权威映射。新发现的路径缓存在当前会话内存中，会话结束后丢失。新增产品线时在此表追加即可，Skill 逻辑无需改动。\n\n\n## 服务树层级结构\n\n```\nKSC（根）\n  └─ product（产品线）\n      └─ sub_product（服务）\n          └─ custom（自定义，0~N 层）\n              └─ module（模块）\n```\n- **产品线节点**：每个产品线有唯一的 `product_node_id`（如云网络为 `pr-h44jyc9beg`）\n- **服务层**：`sub_product` 是查询集群和主机的关键层级，路径格式 `KSC/{产品线}/{服务}`\n- **集群的本质**：集群(cluster)不是服务树的节点，而是挂在主机上的业务标签。\n- **module 层**：模块是最细粒度。\n\n\n## Region 映射表\n\n\n| 区域英文 | 区域中文 | 常见简称 |\n|---------|----------|---------|--------|\n| cn-beijing-6 | 华北1（北京） | 北京、bj、TJWQRegion|\n| cn-beijing-4 | 北京4区 | 北京4 | \n| cn-beijing-fin | 华北金融1（北京）专区 | 北京金融、 |\n| cn-shanghai-2 | 华东1（上海） | 上海、sh、SHPBSRegionOne | \n| cn-shanghai-fin | 华东金融1（上海）专区 | 上海金融 |\n| cn-guangzhou-1 | 华南1（广州） | 广州、gz、GZVPCRegion | \n| cn-hongkong-2 | 香港 | 香港、hk | \n| eu-east-1 | 俄罗斯（莫斯科） | 莫斯科 、RUSSRegionOne| \n| ap-southeast-1 | 新加坡 | 新加坡、sgp 、SGPRegionOne| \n| cn-northwest-1 | 西北1（庆阳） | 庆阳、QYRegion | \n| cn-northwest-3 | 西北3（宁夏）| 宁夏、NXRegionOne|\n| cn-north-vip1 | 华北专属1区|天津-小米、CNNorthVIP1Region|\n| cn-southwest-1 | 西南1（重庆）| 重庆、CQRegion|\n| cn-northwest-2 | 西北2（自用| 庆阳自用、QYRegionTwo|\n| cn-ni...",
+    "v0_flaws": [
+      "region-query: 不内置映射表，每次都调外部 API",
+      "knowledge-base: 不做别名归一化（PGW/XGW 等）"
+    ],
+    "upgrade_targets": [
+      "内置Region映射",
+      "别名表",
+      "node_path转换",
+      "前置归一化层"
+    ]
+  },
+  {
+    "skill_id": "prod-s08-kenc-inspect-v0",
+    "scenario_id": "S08",
+    "domain": "ops_inspection",
+    "name": "kenc-inspect",
+    "prod_skill_id": "sk_e7a227b64ad24ffa95c8d0ed8b0f616f",
+    "description": "执行每日运维告警巡检。从北斗和 Neox 获取数据并完成服务端聚合，\n  生成预格式化巡检报告（第一至五章 Markdown）和结构化关键发现，\n  供 Agent 撰写第六至七章并推送到 WPS 协作群聊。",
+    "execution_mode": "skill_md",
+    "instructions": "---\nname: kenc-inspect\ndescription: |\n  执行每日运维告警巡检。从北斗和 Neox 获取数据并完成服务端聚合，\n  生成预格式化巡检报告（第一至五章 Markdown）和结构化关键发现，\n  供 Agent 撰写第六至七章并推送到 WPS 协作群聊。\n---\n\n# KENC Inspect — 每日运维巡检报告\n\n## 强约束（必须遵守）\n\n> **数据真实性**：报告中所有数据必须严格来自 API 返回值，严禁凭空捏造、推断、补充、猜测或编造任何字段值。API 返回为空的字段，报告中必须如实显示为\"无\"，不得自行填充内容。\n\n> **ID 完整性**：所有 ID 字段必须完整展示 API 返回的原始值，严禁截断、缩写或仅显示前几位。\n\n> **@人编码约束**：`mentions[].identity.id` 和 `mentions[].identity.company_id` 必须使用编码格式（从 `kso_message_app_list_chat_members` 获取），严禁使用原始数字值或邮箱。\n\n---\n\n## 字段映射参考\n\n以下映射由 `kenc_patrol_summary` 服务端完成，Agent 无需手动执行，保留此表供理解输出含义：\n\n**告警类型说明**：巡检同时覆盖**阈值告警**（`event_type=metric`）和**日志告警**（`event_type=log`），报告第二章、第三章均按类型分节展示。日志告警来源于服务器日志中的错误模式（如磁盘IO错误、网卡down等），阈值告警来源于指标阈值触发。\n\n**日志告警特殊性**：日志告警为事件类型，只有发生/未发生，不存在\"已恢复\"或\"告警中\"状态。因此：\n- 第二章日志告警总览不显示\"已恢复\"和\"告警中\"，仅显示告警总量和已屏蔽\n- 第三章日志告警合并为单一\"3.4 日志告警明细\"节，表格无\"告警状态\"列，无P2统计子节\n\n| 字段            | 原始值     | 映射显示       |\n| --------------- | ---------- | -------------- |\n| `alert_level`   | `critical` | P0             |\n| `alert_level`   | `error`    | P1             |\n| `alert_level`   | `warning`  | P2             |\n| `alert_level`   | `info`     | P2（无需认领） |\n| `alert_status`  | `firing`   | 告警中         |\n| `alert_status`  | `resolved` | 已恢复         |\n| `notify_status` | `1`        | 已通知         |\n| `notify_status` | `3`        | 已屏蔽         |\n\n> **重要**：`notify_status` 和 `alert_status` 是**正交维度**。`notify_status=3`（已屏蔽）的告警可能同时是 firing 或 resolved。\n\n故障/报修工单字段值映射：\n\n| 字段                      | 原始值  | 映射显示 |\n| ------------------------...",
+    "v0_flaws": [
+      "允许编造 API 未返回的数据",
+      "日志告警与阈值告警不分开统计",
+      "ID 字段可截断展示"
+    ],
+    "upgrade_targets": [
+      "数据真实性",
+      "阈值/日志分节",
+      "ID完整性",
+      "notify_status正交"
+    ]
+  }
+]

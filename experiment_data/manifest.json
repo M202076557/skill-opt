@@ -1,0 +1,66 @@
+{
+  "packaged_at": "2026-07-13T05:09:09.129183+00:00",
+  "source_repo": "/Users/ksc/Desktop/workstation/kinsight/kinsight",
+  "database": "kinsight_tmp",
+  "episode_count": 220,
+  "split_counts": {
+    "train": 88,
+    "val": 88,
+    "test": 44
+  },
+  "task_template_counts": {
+    "T01": 11,
+    "T02": 11,
+    "T03": 11,
+    "T04": 11,
+    "T05": 11,
+    "T06": 11,
+    "T07": 11,
+    "T08": 11,
+    "T09": 11,
+    "T10": 11,
+    "T11": 11,
+    "T12": 11,
+    "T13": 11,
+    "T14": 11,
+    "T15": 11,
+    "T16": 11,
+    "T17": 11,
+    "T18": 11,
+    "T19": 11,
+    "T20": 11
+  },
+  "source_counts": {
+    "template": 200,
+    "phase0": 8,
+    "val_test_seed": 12
+  },
+  "episodes_with_skill_reads": 0,
+  "episodes_with_thinking": 220,
+  "thinking_source_counts": {
+    "agno_sessions": 220
+  },
+  "verifier_score_summary": {
+    "train": {
+      "count": 88,
+      "mean_score": 0.5398
+    },
+    "val": {
+      "count": 88,
+      "mean_score": 0.6102
+    },
+    "test": {
+      "count": 44,
+      "mean_score": 0.5057
+    }
+  },
+  "files": {
+    "episodes": "episodes.jsonl",
+    "episodes_lite": "episodes_lite.jsonl",
+    "episodes_scored": "episodes_scored.jsonl",
+    "episodes_task_coverage": "episodes_task_coverage.jsonl",
+    "train": "train.jsonl",
+    "val": "val.jsonl",
+    "test": "test.jsonl"
+  }
+}

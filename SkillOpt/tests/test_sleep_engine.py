@@ -898,6 +898,8 @@ class TestFullCycleAndAdopt(unittest.TestCase):
             self.assertTrue(outcome.report.accepted)
             self.assertTrue(os.path.isdir(outcome.staging_dir))
             self.assertTrue(os.path.exists(os.path.join(outcome.staging_dir, "report.md")))
+            self.assertTrue(os.path.exists(os.path.join(outcome.staging_dir, "baseline_SKILL.md")))
+            self.assertTrue(os.path.exists(os.path.join(outcome.staging_dir, "proposed_SKILL.md")))
 
             # nothing live touched yet
             live_skill = cfg.managed_skill_path()

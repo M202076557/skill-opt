@@ -1,0 +1,106 @@
+{
+  "skills": {
+    "skillopt-trace-summarize-v0": {
+      "skill_id": "sk_ae83ca200bc64cb980ea240ec2230e34",
+      "version_id": "skv_0130a7d4e5c148a2aae6ec1ef9acdf62",
+      "latest_released_version_id": "skv_0130a7d4e5c148a2aae6ec1ef9acdf62"
+    },
+    "skillopt-trace-slow-path-v0": {
+      "skill_id": "sk_245b529ef8c14665a6b707c95150167d",
+      "version_id": "skv_d84847423cbd4c47821e4d31530cbd12",
+      "latest_released_version_id": "skv_d84847423cbd4c47821e4d31530cbd12"
+    },
+    "skillopt-alert-classify-v0": {
+      "skill_id": "sk_832877ea7df04dcb8d039031d23a03ee",
+      "version_id": "skv_8cc23e9490a644739180b50ad3c38a2f",
+      "latest_released_version_id": "skv_8cc23e9490a644739180b50ad3c38a2f"
+    },
+    "skillopt-list-recent-errors-v0": {
+      "skill_id": "sk_47a4c2075768407dbcf6f7e9bfebd6f7",
+      "version_id": "skv_cfc1aafacc3745f8adfa122769bf36b6",
+      "latest_released_version_id": "skv_cfc1aafacc3745f8adfa122769bf36b6"
+    },
+    "skillopt-query-trace-by-id-v0": {
+      "skill_id": "sk_f1a199f2a65e4c8996f5c5817b1b7b33",
+      "version_id": "skv_b9fef8661cd14af396c359eeb56e720c",
+      "latest_released_version_id": "skv_b9fef8661cd14af396c359eeb56e720c"
+    },
+    "skillopt-triage-runbook-v0": {
+      "skill_id": "sk_14143e20e0ca4c059fb6c2eb657ee34d",
+      "version_id": "skv_a3b2af6ee8014aab92c58973956e265b",
+      "latest_released_version_id": "skv_a3b2af6ee8014aab92c58973956e265b"
+    },
+    "skillopt-incident-report-v0": {
+      "skill_id": "sk_fd5b04bfa04247eab819721381f45ebd",
+      "version_id": "skv_30ce8fc5e51044b594a17ea864a04fd0",
+      "latest_released_version_id": "skv_30ce8fc5e51044b594a17ea864a04fd0"
+    }
+  },
+  "agents": {
+    "a1": {
+      "draft_id": "cb56fa7c-0f59-4195-b971-3cd656ef8327",
+      "release_id": "666963f6-866d-4271-9291-c9f40049f537",
+      "name": "skillopt-trace-analyst",
+      "skill_ids": [
+        "skillopt-trace-summarize-v0",
+        "skillopt-trace-slow-path-v0"
+      ]
+    },
+    "a2": {
+      "draft_id": "46f22b53-2514-4eef-80d0-d4c2e088cf4c",
+      "release_id": "d0f58ab3-62e9-4584-bd0d-fcb5db6892c6",
+      "name": "skillopt-alert-triage",
+      "skill_ids": [
+        "skillopt-alert-classify-v0",
+        "skillopt-list-recent-errors-v0"
+      ]
+    },
+    "a3": {
+      "draft_id": "30cd30b9-2563-499b-a71c-29aa890654b5",
+      "release_id": "1a9a23ae-d066-4e13-82c5-ad6502b53365",
+      "name": "skillopt-runbook-executor",
+      "skill_ids": [
+        "skillopt-triage-runbook-v0",
+        "skillopt-query-trace-by-id-v0"
+      ]
+    },
+    "a4": {
+      "draft_id": "563e4159-4fd2-4034-9163-5a8ca9357205",
+      "release_id": "e126dbee-3605-4782-81ae-0f5dd21372b9",
+      "name": "skillopt-report-writer",
+      "skill_ids": [
+        "skillopt-incident-report-v0"
+      ]
+    }
+  },
+  "schedules": {
+    "a1": "67a7bd05-cb75-47e0-bb77-ce37758ef121",
+    "a2": "3384b83a-c1d4-4592-b4a0-9f5ad0ec3818",
+    "a3": "74ac698c-b7f0-4630-9a87-2666212e0d12",
+    "a4": "adb4b9f5-1b04-4afa-bed1-4d883249105c"
+  },
+  "phase0_task_ids": [
+    "T01",
+    "T02",
+    "T06",
+    "T07",
+    "T11",
+    "T12",
+    "T16",
+    "T17"
+  ],
+  "val_test_task_ids": [
+    "T03",
+    "T04",
+    "T05",
+    "T08",
+    "T09",
+    "T10",
+    "T13",
+    "T14",
+    "T15",
+    "T18",
+    "T19",
+    "T20"
+  ]
+}

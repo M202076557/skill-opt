@@ -113,6 +113,7 @@ def dream_consolidate(
     evolve_skill: bool = True,
     evolve_memory: bool = True,
     night: int = 1,
+    export_baseline_scores: Optional[Dict[str, float]] = None,
 ) -> ConsolidationResult:
     """Recall similar past experience + dream synthetic variants, then run one
     gated consolidation epoch over the enlarged training pool.
@@ -135,4 +136,5 @@ def dream_consolidate(
         gate_mixed_weight=gate_mixed_weight, gate_mode=gate_mode,
         rollouts_k=dream_rollouts, evolve_skill=evolve_skill,
         evolve_memory=evolve_memory, night=night,
+        export_baseline_scores=export_baseline_scores,
     )

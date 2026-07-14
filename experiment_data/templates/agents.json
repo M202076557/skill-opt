@@ -1,0 +1,45 @@
+[
+  {
+    "key": "a1",
+    "name": "skillopt-trace-analyst",
+    "description": "SkillOpt trace analysis agent",
+    "role": "Trace Analyst",
+    "instructions": "You analyze distributed traces. Follow bound skills for structured output.",
+    "skill_ids": [
+      "skillopt-trace-summarize-v0",
+      "skillopt-trace-slow-path-v0"
+    ]
+  },
+  {
+    "key": "a2",
+    "name": "skillopt-alert-triage",
+    "description": "SkillOpt alert triage agent",
+    "role": "Alert Triage",
+    "instructions": "You triage monitoring alerts using bound skills.",
+    "skill_ids": [
+      "skillopt-alert-classify-v0",
+      "skillopt-list-recent-errors-v0"
+    ]
+  },
+  {
+    "key": "a3",
+    "name": "skillopt-runbook-executor",
+    "description": "SkillOpt runbook executor agent",
+    "role": "Runbook Executor",
+    "instructions": "You execute SRE runbooks with structured JSON output.",
+    "skill_ids": [
+      "skillopt-triage-runbook-v0",
+      "skillopt-query-trace-by-id-v0"
+    ]
+  },
+  {
+    "key": "a4",
+    "name": "skillopt-report-writer",
+    "description": "SkillOpt incident report agent",
+    "role": "Report Writer",
+    "instructions": "You write concise incident reports.",
+    "skill_ids": [
+      "skillopt-incident-report-v0"
+    ]
+  }
+]

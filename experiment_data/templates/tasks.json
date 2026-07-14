@@ -1,0 +1,142 @@
+[
+  {
+    "task_id": "T01",
+    "agent_key": "a1",
+    "split": "train",
+    "prompt": "Summarize trace ad01da7e for a timeout in checkout service.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T02",
+    "agent_key": "a1",
+    "split": "train",
+    "prompt": "Find the slowest spans in trace ad01da7e.",
+    "failure_mode": "ambiguous"
+  },
+  {
+    "task_id": "T03",
+    "agent_key": "a1",
+    "split": "val",
+    "prompt": "Compare traces ad01da7e and bd01da7e for regression.",
+    "failure_mode": "bad_trace_id"
+  },
+  {
+    "task_id": "T04",
+    "agent_key": "a1",
+    "split": "val",
+    "prompt": "Detect N+1 DB pattern in trace ad01da7e.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T05",
+    "agent_key": "a1",
+    "split": "test",
+    "prompt": "Summarize error trace ee01da7e for payment failures.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T06",
+    "agent_key": "a2",
+    "split": "train",
+    "prompt": "Classify P1 alert: checkout error rate >5% for 10m.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T07",
+    "agent_key": "a2",
+    "split": "train",
+    "prompt": "Deduplicate 12 similar CPU alerts on host web-01.",
+    "failure_mode": "partial"
+  },
+  {
+    "task_id": "T08",
+    "agent_key": "a2",
+    "split": "val",
+    "prompt": "Relate alert AL-9921 to deploy deploy-20260711-01.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T09",
+    "agent_key": "a2",
+    "split": "val",
+    "prompt": "Mark alert AL-8833 as likely false positive.",
+    "failure_mode": "wrong_format"
+  },
+  {
+    "task_id": "T10",
+    "agent_key": "a2",
+    "split": "test",
+    "prompt": "Recommend escalation for unresolved P1 alert AL-7711.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T11",
+    "agent_key": "a3",
+    "split": "train",
+    "prompt": "Run pre-restart checklist for service checkout-api.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T12",
+    "agent_key": "a3",
+    "split": "train",
+    "prompt": "Decide scale-out for checkout-api at 85% CPU.",
+    "failure_mode": "skip_scope"
+  },
+  {
+    "task_id": "T13",
+    "agent_key": "a3",
+    "split": "val",
+    "prompt": "Evaluate rollback for deploy deploy-20260711-01.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T14",
+    "agent_key": "a3",
+    "split": "val",
+    "prompt": "Check dependency health for postgres checkout-db.",
+    "failure_mode": "timeout"
+  },
+  {
+    "task_id": "T15",
+    "agent_key": "a3",
+    "split": "test",
+    "prompt": "Dry-run runbook RB-Checkout-Restart.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T16",
+    "agent_key": "a4",
+    "split": "train",
+    "prompt": "Write incident summary for checkout outage 2026-07-11.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T17",
+    "agent_key": "a4",
+    "split": "train",
+    "prompt": "Draft weekly SRE report for team platform.",
+    "failure_mode": "partial"
+  },
+  {
+    "task_id": "T18",
+    "agent_key": "a4",
+    "split": "val",
+    "prompt": "Assess change risk for deploy deploy-20260711-01.",
+    "failure_mode": null
+  },
+  {
+    "task_id": "T19",
+    "agent_key": "a4",
+    "split": "val",
+    "prompt": "Draft postmortem for incident INC-445.",
+    "failure_mode": "missing_fields"
+  },
+  {
+    "task_id": "T20",
+    "agent_key": "a4",
+    "split": "test",
+    "prompt": "Write on-call handoff for weekend shift.",
+    "failure_mode": null
+  }
+]
