@@ -1,0 +1,134 @@
+{
+  "project": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc",
+  "seed_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/skills/seed_SKILL.md",
+  "nights": [
+    {
+      "staging_id": "20260710-234924",
+      "label": "night1-mock-seed",
+      "night": 1,
+      "backend": "fable-mock",
+      "n_tasks": 40,
+      "baseline_score": 0.375,
+      "candidate_score": 0.8571428571428571,
+      "lift": 0.4821,
+      "accepted": true,
+      "gate_action": "accept_new_best",
+      "tokens_used": 0,
+      "n_skill_edits": 3,
+      "n_memory_edits": 0,
+      "live_at_start": "seed (no prior adopt in this PoC)",
+      "proposed_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260710-234924/proposed_SKILL.md",
+      "adopted": false
+    },
+    {
+      "staging_id": "20260711-001859",
+      "label": "night2-kingsoft-seed",
+      "night": 2,
+      "backend": "kingsoft-openai",
+      "n_tasks": 14,
+      "baseline_score": 0.010714285714285714,
+      "candidate_score": 0.4321428571428571,
+      "lift": 0.4214,
+      "accepted": true,
+      "gate_action": "accept_new_best",
+      "tokens_used": 157269,
+      "n_skill_edits": 1,
+      "n_memory_edits": 0,
+      "live_at_start": "pre-adopt live (backed up at adopt)",
+      "proposed_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-001859/proposed_SKILL.md",
+      "adopted": true
+    },
+    {
+      "staging_id": "20260711-004341",
+      "label": "night3-kingsoft-seed-no-adopt",
+      "night": 3,
+      "backend": "kingsoft-openai",
+      "n_tasks": 14,
+      "baseline_score": 0.0035714285714285718,
+      "candidate_score": 0.5142857142857142,
+      "lift": 0.5107,
+      "accepted": true,
+      "gate_action": "accept_new_best",
+      "tokens_used": 166020,
+      "n_skill_edits": 1,
+      "n_memory_edits": 4,
+      "live_at_start": "live SKILL.md (may include prior adopt)",
+      "proposed_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-004341/proposed_SKILL.md",
+      "adopted": false
+    },
+    {
+      "staging_id": "20260711-011607",
+      "label": "night4-kingsoft-after-night2-adopt",
+      "night": 4,
+      "backend": "kingsoft-openai",
+      "n_tasks": 14,
+      "baseline_score": 0.15357142857142858,
+      "candidate_score": 0.37142857142857144,
+      "lift": 0.2179,
+      "accepted": true,
+      "gate_action": "accept_new_best",
+      "tokens_used": 197507,
+      "n_skill_edits": 4,
+      "n_memory_edits": 0,
+      "live_at_start": "live SKILL.md (may include prior adopt)",
+      "proposed_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-011607/proposed_SKILL.md",
+      "adopted": false
+    }
+  ],
+  "external_eval": {
+    "mode": "kingsoft",
+    "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_real.json",
+    "split_scored": "val",
+    "n_tasks_total": 14,
+    "n_val": 14,
+    "n_train": 0,
+    "scores": {
+      "seed": {
+        "skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/skills/seed_SKILL.md",
+        "split": "val",
+        "n_tasks": 14,
+        "hard": 0.0,
+        "soft": 0.0643,
+        "mixed": 0.0321,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "night2_proposed": {
+        "skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-001859/proposed_SKILL.md",
+        "split": "val",
+        "n_tasks": 14,
+        "hard": 0.0714,
+        "soft": 0.1714,
+        "mixed": 0.1214,
+        "passed": 1,
+        "pass_rate": 0.0714
+      },
+      "night4_proposed": {
+        "skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-011607/proposed_SKILL.md",
+        "split": "val",
+        "n_tasks": 14,
+        "hard": 0.3571,
+        "soft": 0.3571,
+        "mixed": 0.3571,
+        "passed": 5,
+        "pass_rate": 0.3571
+      },
+      "live_adopted": {
+        "skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/SKILL.md",
+        "split": "val",
+        "n_tasks": 14,
+        "hard": 0.0714,
+        "soft": 0.1714,
+        "mixed": 0.1214,
+        "passed": 1,
+        "pass_rate": 0.0714
+      }
+    },
+    "lift_vs_seed": {
+      "night2_proposed": 0.0893,
+      "night4_proposed": 0.325,
+      "live_adopted": 0.0893
+    },
+    "generated_at": "2026-07-11T11:32:37"
+  }
+}

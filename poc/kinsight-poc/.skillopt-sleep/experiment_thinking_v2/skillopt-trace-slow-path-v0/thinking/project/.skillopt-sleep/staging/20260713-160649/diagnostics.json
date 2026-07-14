@@ -1,0 +1,33 @@
+{
+  "night": 26,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.125,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 1,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"replace\",\n    \"anchor\": \"Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average.\",\n    \"content\": \"Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average. A span is considered slow if its duration_ms exceeds the trace's average duration (avg_ms).\",\n    \"rationale\": \"The original instruction lacked a definition of 'slow', causing the LLM to not know how to select slow spans. Adding a threshold based on average aligns with the requirement to not separate P99 from average and provides clear criteria for identifying slow spans.\"\n  }\n]",
+  "holdout_detail": [
+    {
+      "id": "T03",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I'll start by reading the skill resources to understand the available tools, then analyze both traces.Now I have the skill definitions. Let me run both skills on both trace IDs simultaneously to gathe",
+      "why": "export-baseline"
+    },
+    {
+      "id": "T04",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I'll start by reading the skill resources to understand the available tools, then analyze trace `ad01da7e` for the N+1 DB pattern.Now let me execute the trace-summarize skill to get an overview of tra",
+      "why": "export-baseline"
+    }
+  ]
+}

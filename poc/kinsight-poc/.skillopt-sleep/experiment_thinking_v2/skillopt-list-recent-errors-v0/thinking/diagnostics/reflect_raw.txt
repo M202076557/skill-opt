@@ -1,0 +1,8 @@
+[
+    {
+        "op": "replace",
+        "anchor": "List recent errors in the last 5 minutes only. Return JSON: errors (array of strings), count (number).",
+        "content": "List recent errors from the last 15 minutes. Return only a JSON object with exactly two fields: 'errors' (array of strings) and 'count' (number). Do not include any additional text or explanation before or after the JSON.",
+        "rationale": "The 5-minute lookback was too short for tasks like deduplicating alerts over a longer window (T07). Extending to 15 minutes reduces incomplete data. Also, the strict output rule ensures the response matches the required schema, preventing the execution lapse seen in T07 where the assistant included extra text and non-conforming JSON."
+    }
+]

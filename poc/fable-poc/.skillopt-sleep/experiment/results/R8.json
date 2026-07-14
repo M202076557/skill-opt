@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "arm_id": "R8",
+  "label": "eval-seed-baseline",
+  "description": "Reference — no sleep; external eval of frozen seed only (scores for comparison table)",
+  "hypothesis": "Fixed seed baseline on val; anchor for seed vs v1 external eval",
+  "depends_on": [],
+  "finished_at": "2026-07-11T19:35:32",
+  "run_mode": "eval_only",
+  "skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/skills/seed_SKILL.md",
+  "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_real.json",
+  "split": "val",
+  "n_tasks": 14,
+  "hard": 0.0,
+  "soft": 0.0643,
+  "mixed": 0.0321,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "task_meta": {
+    "format": "skillopt_sleep.tasks.v1",
+    "project": "fable-poc",
+    "transcript_source": "fable-pi-traces",
+    "n_sessions": 40,
+    "target_skill_path": "SKILL.md",
+    "reviewed": true,
+    "converter": {
+      "script": "convert_fable_traces.py",
+      "mock_mode": false,
+      "n_source_files": 40
+    },
+    "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_real.json"
+  }
+}

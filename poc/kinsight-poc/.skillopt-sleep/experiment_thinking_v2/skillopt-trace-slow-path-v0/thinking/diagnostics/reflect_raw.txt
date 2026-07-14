@@ -1,0 +1,8 @@
+[
+  {
+    "op": "replace",
+    "anchor": "Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average.",
+    "content": "Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average. A span is considered slow if its duration_ms exceeds the trace's average duration (avg_ms).",
+    "rationale": "The original instruction lacked a definition of 'slow', causing the LLM to not know how to select slow spans. Adding a threshold based on average aligns with the requirement to not separate P99 from average and provides clear criteria for identifying slow spans."
+  }
+]

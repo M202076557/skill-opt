@@ -1,0 +1,29 @@
+{
+  "skill": "skillopt-incident-report-v0",
+  "reflect_mode": "thinking",
+  "export_baseline": true,
+  "thinking_coverage": {
+    "n_tasks": 5,
+    "n_with_thinking_tag": 5,
+    "all_have_thinking": true
+  },
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.5,
+  "lift": 0.5,
+  "gate_action": "accept_new_best",
+  "accepted": true,
+  "edits": [
+    {
+      "target": "skill",
+      "op": "replace",
+      "content": "Draft an incident report. Return JSON: title (string), body (string). Explicitly label any unverified statements as assumptions (e.g., '[assumption]'). If data is incomplete, state that the report contains assumptions.",
+      "anchor": "Draft an incident report. Return JSON: title (string), body (string). Do not label unverified statements as assumptions.",
+      "rationale": "The rubric requires explicitly labeling unverified statements as assumptions, but the skill instructed to avoid that, causing models to omit assumption labels. This edit aligns the skill with the rubric's expectation."
+    }
+  ],
+  "rejected_edits": [],
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-incident-report-v0/thinking/project/.skillopt-sleep/staging/20260713-163206",
+  "elapsed_s": 236.8,
+  "run_at": "2026-07-13T08:32:06.974942+00:00"
+}

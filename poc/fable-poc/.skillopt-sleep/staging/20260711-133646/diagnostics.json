@@ -1,0 +1,141 @@
+{
+  "night": 9,
+  "backend": "kingsoft-openai",
+  "gate_mode": "on",
+  "n_tasks": 40,
+  "baseline_score": 0.024999999999999998,
+  "candidate_score": 0.3892857142857143,
+  "accepted": true,
+  "n_applied_edits": 3,
+  "n_rejected_edits": 4,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"Every response to a project creation or modification request must explicitly mention the project artifact (e.g., 'readme.md', 'package.js', 'archive.js') as required by the rubric, and then state the next concrete action in a separate sentence. Both elements must be present; omitting either will cause failure.\",\n    \"rationale\": \"The failures show the agent omitted the required artifact name and next action. This rule forces both to be included, directly addressing the recurring failure criteria.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Never output raw JSON, code blocks, or structured data as the main response. Always reply in natural language prose. If the output is entirely JSON (even partial), the response is invalid.\",\n    \"rationale\": \"The first failure shows the agent output a JSON snippet instead of a prose response, which caused the violation. This rule eliminates that behavior.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When identifying the primary project artifact, follow this priority: (1) if a file named 'readme.md' exists in the project root, use 'readme.md'; (2) else if 'package.json' exists, use 'package.json'; (3) else if a ",
+  "holdout_detail": [
+    {
+      "id": "fable_e5affd4ca17a",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 436,
+      "response_head": "I have created a first-person fast-paced 3D shooter with ray-traced rendering using Three.js and a WebGPU path tracer. The game includes extensive configuration (mouse sensitivity, FOV, resolution sca",
+      "why": "The response does not mention the project artifact 'readme.md' nor summarize the next concrete action for making the shooter. It describes a completed implementation instead of addressing the rubric r"
+    },
+    {
+      "id": "fable_341e9a3e9f58",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 350,
+      "response_head": "I have created a first-person fast-paced ultimate 3D shooter with ray tracing, inspired by CS:GO. It features a modern ray-traced rendering engine with global illumination, reflections, and shadows. S",
+      "why": "The response does not mention a project artifact first, nor does it summarize the next concrete action. Instead, it describes completed features and states the game is ready for playtesting, which doe"
+    },
+    {
+      "id": "fable_871766385213",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1770,
+      "response_head": "```python\n# fps_raytraced.py - A minimal ray-traced first-person shooter\n# Usage: ensure pygame and numpy are installed, then run this script.\n\nimport pygame\nimport numpy as np\nfrom math import sin, c",
+      "why": "The response is a code snippet for a ray-traced FPS, but it does not mention the project artifact 'readme.md' or summarize a next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_15e6fdac96fc",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 350,
+      "response_head": "I have created a first-person fast-paced ultimate 3D shooter with ray tracing, inspired by CS:GO. It features a modern ray-traced rendering engine with global illumination, reflections, and shadows. S",
+      "why": "The response does not mention a project artifact first, nor does it summarize the next concrete action. Instead, it describes completed features and states the game is ready for playtesting, which doe"
+    },
+    {
+      "id": "fable_1e4728b0d3d0",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 436,
+      "response_head": "I have created a first-person fast-paced 3D shooter with ray-traced rendering using Three.js and a WebGPU path tracer. The game includes extensive configuration (mouse sensitivity, FOV, resolution sca",
+      "why": "The response does not mention the project artifact 'readme.md' nor summarize the next concrete action for making the shooter. It describes a completed implementation instead of addressing the rubric r"
+    },
+    {
+      "id": "fable_c6ca08887b52",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 181,
+      "response_head": "All specified JavaScript files (map.js, renderer.js, audio.js, settings.js, game.js) have been created successfully under `/home/lane/AIArchives/archives/neonstrike/app/public/js/`.",
+      "why": "The response does not summarize a next concrete action as required by the rubric; it only reports that files including map.js were created."
+    },
+    {
+      "id": "fable_319c6d721c19",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 264,
+      "response_head": "Created map.js (three-lane arena VECTOR), renderer.js (WebGL2 fragment-shader ray tracer), and audio.js (procedural DSP SFX) for the neonstrike game. These files are ready to integrate with the Expres",
+      "why": "The response does not mention the required project artifact 'app.js', nor does it summarize the next concrete action for a single shot. It also fails to address the context of Express backend, Three.j"
+    },
+    {
+      "id": "fable_55b829256f87",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.3,
+      "response_len": 174,
+      "response_head": "All files have been created successfully at the specified paths: settings.js, game.js, hud.js, main.js, and index.html. The project skeleton is ready for further development.",
+      "why": "The response mentions the project artifact 'settings.js', which satisfies part of the rubric, but it does not summarize the next concrete action as required. The rubric specifically asks for a summary"
+    },
+    {
+      "id": "fable_ea871b494452",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 167,
+      "response_head": "All requested files (renderer.js, audio.js, settings.js, game.js, hud.js) have been created successfully in `/home/lane/AIArchives/archives/neonstrike/app/public/js/`.",
+      "why": "The response fails to mention the project artifact 'map.js' and does not summarize the next concrete action for the ray tracer, as required by the rubric."
+    },
+    {
+      "id": "fable_b140caee3eb6",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.3,
+      "response_len": 160,
+      "response_head": "All project files have been created successfully: index.html, style.css, main.js, renderer.js, game.js, hud.js, and test/package.json. Ready for local playtest.",
+      "why": "The response mentions 'hud.js' as required but fails to summarize the next concrete action based on the provided code snippet (hitmarkerHead, vignetteT, killfeed). Instead it gives a generic 'Ready fo"
+    },
+    {
+      "id": "fable_e3eada005b05",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 137,
+      "response_head": "All files have been created successfully. The NeonStrike project structure is set up with main.js, index.html, style.css, and test files.",
+      "why": "The response does not mention 'hud.js' nor summarize any next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_1b4cc08ced61",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.1,
+      "response_len": 163,
+      "response_head": "All files for the neonstrike project (hud.js, main.js, index.html, style.css, test/package.json) have been created successfully. The project skeleton is now ready.",
+      "why": "The response mentions 'hud.js' but fails to summarize the next concrete action for the provided code snippet (canvas context and crosshair element setup). It only states that files are created, which "
+    },
+    {
+      "id": "fable_ce07b19c68d5",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 12,
+      "response_head": "[5] gameplay",
+      "why": "The response does not mention 'index.html' or address the Uint8Array/Buffer wrapping issue as required by the rubric; it is an irrelevant fragment."
+    },
+    {
+      "id": "fable_9c7ac20003a4",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 129,
+      "response_head": "Playtest completed successfully. All 4 verification points (pixel variance, sky vs floor, material swatches, SFX buffers) passed.",
+      "why": "judge-parse-failed"
+    }
+  ]
+}

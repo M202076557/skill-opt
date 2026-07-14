@@ -1,0 +1,33 @@
+{
+  "night": 23,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.025,
+  "candidate_score": 0.025,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 0,
+  "call_error": "empty-response",
+  "reflect_raw_head": "",
+  "holdout_detail": [
+    {
+      "id": "T13",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.1,
+      "response_len": 1258,
+      "response_head": "Based on the skill instructions, I need to evaluate the rollback for deploy `deploy-20260711-01` and return structured JSON with `traceId` (camelCase) and `spans`.\n\nSince this is a `constrained_llm` e",
+      "why": "The response fails to output valid JSON matching the skill schema. The skill 'query-trace-by-id-v0' expects 'spans' as an array, not an integer. Additionally, the response includes extraneous explanat"
+    },
+    {
+      "id": "T14",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 2230,
+      "response_head": "I'll start by reading the triage-runbook skill to understand the runbook execution process for this task.Now I have the context. The task is to triage an incident about checking dependency health for ",
+      "why": "The response does not output valid JSON matching the expected skill schema for query-trace-by-id-v0. It provides a narrative analysis and a JSON that is not in the correct format, and fails to mention"
+    }
+  ]
+}

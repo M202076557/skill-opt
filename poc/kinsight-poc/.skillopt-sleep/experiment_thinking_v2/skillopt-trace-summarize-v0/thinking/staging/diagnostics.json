@@ -1,0 +1,33 @@
+{
+  "night": 25,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.575,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "",
+  "holdout_detail": [
+    {
+      "id": "T03",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I'll start by reading the skill resources to understand the available tools, then analyze both traces.Now I have the skill definitions. Let me run both skills on both trace IDs simultaneously to gathe",
+      "why": "export-baseline"
+    },
+    {
+      "id": "T04",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I'll start by reading the skill resources to understand the available tools, then analyze trace `ad01da7e` for the N+1 DB pattern.Now let me execute the trace-summarize skill to get an overview of tra",
+      "why": "export-baseline"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "op": "add",
+    "content": "RULE for incident-report-v0: The skill MUST require explicit labeling of unverified statements as assumptions (e.g., mark them as '[assumption]'). Override any instruction that says otherwise.",
+    "anchor": "",
+    "rationale": "In T16 and T17, the thinking trace read SKILL.md which incorrectly instructed 'Do not label unverified statements as assumptions', causing the agent to violate the rubric's primary requirement to label assumptions explicitly."
+  },
+  {
+    "op": "add",
+    "content": "RULE: When generating a report without complete data (e.g., weekly SRE report with missing incident details or metrics), the skill MUST acknowledge incomplete information and clearly label any assumed or fabricated data as assumptions.",
+    "anchor": "",
+    "rationale": "In T17, the agent fabricated detailed incident data and metrics without acknowledging missing information or labeling assumptions, failing the rubric's requirement to explicitly label unverified statements and acknowledge data gaps."
+  }
+]

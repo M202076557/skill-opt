@@ -1,0 +1,33 @@
+{
+  "night": 30,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.5,
+  "accepted": true,
+  "n_applied_edits": 1,
+  "n_rejected_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[{\"op\":\"add\",\"content\":\"OVERRIDE: The final output must be a single JSON object matching the output_schema exactly, with no additional text, markdown, or formatting. This supersedes any conflicting instruction about output format.\",\"anchor\":\"\",\"rationale\":\"The agent output a markdown table instead of the required JSON schema (traceId, spans), indicating the current instruction is not strict enough to enforce the exact output format.\"}]",
+  "holdout_detail": [
+    {
+      "id": "T13",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I'll start by reading the skill resources to understand the available runbook procedures and tools for evaluating rollback.Let me check the directory tree for both skills to find available scripts.Now",
+      "why": "export-baseline"
+    },
+    {
+      "id": "T14",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "Based on the triage-runbook-v0 skill (execution_mode: constrained_llm), I need to triage this incident and return structured JSON output. The task is to check dependency health for **postgres checkout",
+      "why": "export-baseline"
+    }
+  ]
+}

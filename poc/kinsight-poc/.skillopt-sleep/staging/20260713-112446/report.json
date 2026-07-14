@@ -1,0 +1,40 @@
+{
+  "night": 16,
+  "project": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc",
+  "started_at": "2026-07-13T11:24:46",
+  "ended_at": "2026-07-13T11:24:46",
+  "n_sessions": 0,
+  "n_tasks": 5,
+  "n_replayed": 5,
+  "baseline_score": 0.3333333333333333,
+  "candidate_score": 1.0,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Return valid JSON with required fields title and body.",
+      "anchor": "",
+      "rationale": "failed task T16 requires rule 'json-title-body'"
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Label unverified assumptions explicitly with 'assumption:' or 'unverified:' markers.",
+      "anchor": "",
+      "rationale": "failed task T16 requires rule 'assumption-label'"
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Acknowledge ambiguous or incomplete input before answering.",
+      "anchor": "",
+      "rationale": "failed task T17 requires rule 'acknowledge-gaps'"
+    }
+  ],
+  "rejected_edits": [],
+  "tokens_used": 0,
+  "notes": []
+}

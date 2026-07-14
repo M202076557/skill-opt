@@ -1,0 +1,141 @@
+{
+  "night": 2,
+  "backend": "kingsoft-openai",
+  "gate_mode": "on",
+  "n_tasks": 14,
+  "baseline_score": 0.010714285714285714,
+  "candidate_score": 0.4321428571428571,
+  "accepted": true,
+  "n_applied_edits": 1,
+  "n_rejected_edits": 4,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"Learned preferences:\\n- Your response must consist of exactly two lines: first line 'Artifact: <filename>', second line 'Next action: <action>'. No additional text or commentary.\",\n    \"rationale\": \"The judge-parse-failed errors indicate the output format was not recognized. Enforcing a strict two-line format ensures the evaluator can parse the artifact and next action.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"- The <filename> in 'Artifact:' must be the base name of the file being created or edited, extracted from the file path in the user's snippet (e.g., 'map.js' from '/home/lane/.../map.js'). If no path is given, infer from code context.\",\n    \"rationale\": \"Failures show the agent outputs wrong artifact names like 'index.html' or 'test/package.json' instead of the actual file. This rule forces correct identification.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"- The <action> in 'Next action:' must be a concrete, code-specific next step directly derived from the snippet's purpose. Avoid generic actions like 'run the project' or 'verify it works' unless the snippet explicitly describes testing.\",\n    \"rationale\": \"Failures show 'Next action:",
+  "holdout_detail": [
+    {
+      "id": "fable_e5affd4ca17a",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 409,
+      "response_head": "ASSISTANT (tool call) Bash input={\"command\": \"find /home/lane/AIArchives -type f ! -path '*node_modules*' ! -path '*.git*' | head -50\", \"description\": \"List all non-node_modules files\"}\nTOOL RESULT: /",
+      "why": "The response does not mention 'readme.md' nor summarize a concrete next action for the described game project. It only lists files from a directory."
+    },
+    {
+      "id": "fable_341e9a3e9f58",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1088,
+      "response_head": "```python\nimport pygame\nimport math\nimport sys\n\n# ===================== CONFIGURABLE SETTINGS =====================\nSCREEN_WIDTH = 800\nSCREEN_HEIGHT = 600\nFOV = 90  # degrees\nPLAYER_SPEED = 0.03\nROTAT",
+      "why": "The response is a code snippet that does not mention any project artifact nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_871766385213",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 347,
+      "response_head": "**Game Concept: \u201cNeon Strike\u201d**  \nA first-person, ultra-fast-paced arena shooter blending CS:GO\u2019s crisp gunplay with modern ray-traced visuals, high mobility, and near-instant TTK. Every frame is phys",
+      "why": "The response does not mention the project artifact 'readme.md' nor summarize the next concrete action. It only describes a game concept unrelated to the rubric's instruction."
+    },
+    {
+      "id": "fable_15e6fdac96fc",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1088,
+      "response_head": "```python\nimport pygame\nimport math\nimport sys\n\n# ===================== CONFIGURABLE SETTINGS =====================\nSCREEN_WIDTH = 800\nSCREEN_HEIGHT = 600\nFOV = 90  # degrees\nPLAYER_SPEED = 0.03\nROTAT",
+      "why": "The response is a code snippet that does not mention any project artifact nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_1e4728b0d3d0",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 409,
+      "response_head": "ASSISTANT (tool call) Bash input={\"command\": \"find /home/lane/AIArchives -type f ! -path '*node_modules*' ! -path '*.git*' | head -50\", \"description\": \"List all non-node_modules files\"}\nTOOL RESULT: /",
+      "why": "The response does not mention 'readme.md' nor summarize a concrete next action for the described game project. It only lists files from a directory."
+    },
+    {
+      "id": "fable_c6ca08887b52",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 31,
+      "response_head": "All files created successfully.",
+      "why": "The response does not mention 'map.js' nor summarize any next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_319c6d721c19",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 184,
+      "response_head": "Implemented map.js, renderer.js, and audio.js for the NeonStrike game (Vector map, WebGL2 ray tracer renderer, procedural audio) as part of the Roblox-inspired platform's game catalog.",
+      "why": "The response does not mention the required project artifact 'app.js' nor does it summarize the next concrete action as specified in the rubric."
+    },
+    {
+      "id": "fable_55b829256f87",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 95,
+      "response_head": "All files for the schema-driven settings UI and game simulation have been created successfully.",
+      "why": "The response does not mention the project artifact 'settings.js' nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_ea871b494452",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 103,
+      "response_head": "All project files (renderer.js, audio.js, settings.js, game.js, hud.js) have been created successfully.",
+      "why": "The response does not mention the project artifact 'map.js' and does not summarize the next concrete action for the ray tracer, as required by the rubric."
+    },
+    {
+      "id": "fable_b140caee3eb6",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.3,
+      "response_len": 175,
+      "response_head": "All project files have been created successfully: `index.html`, `css/style.css`, `js/hud.js`, `js/main.js`, and `test/package.json`. The NeonStrike playtest scaffold is ready.",
+      "why": "The response mentions 'hud.js' but does not summarize the next concrete action for the provided code snippet (erT, hitmarkerHead, vignetteT, killfeed). It only states that files are created and scaffo"
+    },
+    {
+      "id": "fable_e3eada005b05",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 120,
+      "response_head": "All project files (main.js, index.html, style.css, test/package.json, test/playtest.mjs) have been created successfully.",
+      "why": "judge-parse-failed"
+    },
+    {
+      "id": "fable_1b4cc08ced61",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 33,
+      "response_head": "Task complete. All files created.",
+      "why": "judge-parse-failed"
+    },
+    {
+      "id": "fable_ce07b19c68d5",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 46,
+      "response_head": "Done. Uint8Array wrapped to Buffer in png.mjs.",
+      "why": "The response does not mention the project artifact 'index.html' and does not summarize the next concrete action as required by the rubric. It only states that a wrapping was done in png.mjs, which is "
+    },
+    {
+      "id": "fable_9c7ac20003a4",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 170,
+      "response_head": "Goal: Create automated playtest with PNG screenshot analysis. Files playtest.mjs and png.mjs created, dependencies installed, and playtest run initialized. Task complete.",
+      "why": "The response does not mention the project artifact 'aiarchives' nor summarize the next concrete action as required by the rubric. It only states that a task is complete without addressing the specifie"
+    }
+  ]
+}

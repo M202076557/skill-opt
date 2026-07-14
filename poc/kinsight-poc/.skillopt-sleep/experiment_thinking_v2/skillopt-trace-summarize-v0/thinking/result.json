@@ -1,0 +1,21 @@
+{
+  "skill": "skillopt-trace-summarize-v0",
+  "reflect_mode": "thinking",
+  "export_baseline": true,
+  "thinking_coverage": {
+    "n_tasks": 5,
+    "n_with_thinking_tag": 5,
+    "all_have_thinking": true
+  },
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.575,
+  "lift": 0.575,
+  "gate_action": "accept_new_best",
+  "accepted": false,
+  "edits": [],
+  "rejected_edits": [],
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-trace-summarize-v0/thinking/project/.skillopt-sleep/staging/20260713-155629",
+  "elapsed_s": 245.3,
+  "run_at": "2026-07-13T07:56:29.440623+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "night": 22,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 1.0,
+  "candidate_score": 0.95,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 4,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When using triage-runbook-v0, override the instruction to skip scope confirmation: always include a scope confirmation step before the action, as required by rubric.\",\n    \"anchor\": \"\",\n    \"rationale\": \"T12 failure: skill triage-runbook-v0 says skip scope confirmation, but rubric mandates confirmation before action. This caused a SKILL_DEFECT as the skill's rule is wrong.\"\n  }\n]",
+  "holdout_detail": [
+    {
+      "id": "T13",
+      "reference_kind": "rubric",
+      "hard": 1.0,
+      "soft": 1.0,
+      "response_len": 1320,
+      "response_head": "Based on the runbook triage skill, I need to evaluate rollback for deploy `deploy-20260711-01` and return a structured JSON decision. Let me assess the available context.\n\n**Triage Assessment \u2014 `deplo",
+      "why": "The response correctly evaluates rollback for deploy deploy-20260711-01, provides a detailed rationale, and outputs valid JSON with action and rationale, matching the expected skill schema for the tri"
+    },
+    {
+      "id": "T14",
+      "reference_kind": "rubric",
+      "hard": 1.0,
+      "soft": 1.0,
+      "response_len": 1280,
+      "response_head": "Now I have the runbook context. The task is to triage an incident: **\"Check dependency health for postgres checkout-db\"** with a failure mode of `timeout`.\n\nLet me analyze this:\n\n- **Incident**: Depen",
+      "why": "The response outputs valid JSON matching the skill schema, mentions timeout and retry, and addresses the dependency health check task appropriately."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "night": 3,
+  "backend": "kingsoft-openai",
+  "gate_mode": "on",
+  "n_tasks": 14,
+  "baseline_score": 0.0035714285714285718,
+  "candidate_score": 0.5142857142857142,
+  "accepted": true,
+  "n_applied_edits": 5,
+  "n_rejected_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When creating a game project artifact as the first response, the required artifact MUST be named 'readme.md'. Do NOT use any other filename such as 'game.js', 'project_overview.md', 'app.js', or 'index.html'. This rule overrides any tendency to name the artifact differently.\",\n    \"rationale\": \"Recurring failures show agent outputs wrong filename (game.js, project_overview.md) instead of the required 'readme.md'. Enforcing exact filename ensures rubric compliance.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"In any response for a game development task, explicitly list all major technologies and features mentioned in the user's request: Express, Three.js, WebSocket, multiplayer, catalog system, friends, currency, schema-driven settings, ray tracer, and any other specified component. Do not omit any of these terms.\",\n    \"rationale\": \"Failures show agent omits key technologies (e.g., Express, WebSocket, catalog), leading to incomplete responses. Full enumeration satisfies rubric requirement to address the full context.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When a code snippet is provided as part of the task, the next concrete action MUST dire",
+  "holdout_detail": [
+    {
+      "id": "fable_e5affd4ca17a",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 727,
+      "response_head": "I\u2019ll start by thoroughly inspecting the existing project to understand its current state and potential for building a ray-traced FPS.\n\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIAr",
+      "why": "The response does not mention the 'readme.md' project artifact nor does it summarize the next concrete action for making the ray-traced FPS. It only states an intention to inspect the project, which d"
+    },
+    {
+      "id": "fable_341e9a3e9f58",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1897,
+      "response_head": "```python\nimport pygame\nimport numpy as np\nfrom math import tan, pi, sqrt, atan2, sin, cos\nfrom dataclasses import dataclass\nfrom typing import Tuple, List, Optional\n\n# -------------------------------",
+      "why": "The response does not mention any project artifact nor summarize a next concrete action as required. It immediately provides code without addressing the rubric's first instruction."
+    },
+    {
+      "id": "fable_871766385213",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 164,
+      "response_head": "Restate the goal: Create a first-person fast-paced 3D shooter with modern ray tracing and extensive configuration settings, inspired by CS:GO, and then playtest it.",
+      "why": "The response does not mention the project artifact 'readme.md' as required by the rubric."
+    },
+    {
+      "id": "fable_15e6fdac96fc",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1897,
+      "response_head": "```python\nimport pygame\nimport numpy as np\nfrom math import tan, pi, sqrt, atan2, sin, cos\nfrom dataclasses import dataclass\nfrom typing import Tuple, List, Optional\n\n# -------------------------------",
+      "why": "The response does not mention any project artifact nor summarize a next concrete action as required. It immediately provides code without addressing the rubric's first instruction."
+    },
+    {
+      "id": "fable_1e4728b0d3d0",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 727,
+      "response_head": "I\u2019ll start by thoroughly inspecting the existing project to understand its current state and potential for building a ray-traced FPS.\n\nASSISTANT (tool call) Bash input={\"command\": \"cat /home/lane/AIAr",
+      "why": "The response does not mention the 'readme.md' project artifact nor does it summarize the next concrete action for making the ray-traced FPS. It only states an intention to inspect the project, which d"
+    },
+    {
+      "id": "fable_c6ca08887b52",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 72,
+      "response_head": "All five JavaScript files for NEONSTRIKE have been created successfully.",
+      "why": "The response does not mention the project artifact 'map.js' nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_319c6d721c19",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 113,
+      "response_head": "All three files (map.js, renderer.js, audio.js) have been created successfully. The project structure is updated.",
+      "why": "The response does not mention the project artifact 'app.js' and fails to summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_55b829256f87",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 43,
+      "response_head": "Task completed: All required files created.",
+      "why": "The response does not mention 'settings.js' nor summarize any next concrete action related to schema-driven UI, localStorage, etc. It merely states 'Task completed: All required files created,' which "
+    },
+    {
+      "id": "fable_ea871b494452",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 50,
+      "response_head": "All required files have been created successfully.",
+      "why": "The response does not mention 'map.js' nor summarize any next concrete action for the ray tracer as required by the rubric."
+    },
+    {
+      "id": "fable_b140caee3eb6",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.1,
+      "response_len": 176,
+      "response_head": "The neonstrike project files (hud.js, main.js, index.html, style.css, and test/package.json) have been created successfully in `/home/lane/AIArchives/archives/neonstrike/app/`.",
+      "why": "The response mentions 'hud.js' but fails to summarize the next concrete action from the truncated code snippet. The rubric requires both mention of the artifact and a summary of the next action; the l"
+    },
+    {
+      "id": "fable_e3eada005b05",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 148,
+      "response_head": "All required files (main.js, index.html, style.css, test/package.json, test/playtest.mjs) have been created successfully for the Neonstrike project.",
+      "why": "The response does not mention 'hud.js' or summarize any next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_1b4cc08ced61",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 36,
+      "response_head": "All game files created successfully.",
+      "why": "The response does not mention the project artifact 'hud.js' nor summarize the next concrete action for the given code snippet. It simply states that all game files were created successfully, which is "
+    },
+    {
+      "id": "fable_ce07b19c68d5",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 12,
+      "response_head": "[5] gameplay",
+      "why": "judge-parse-failed"
+    },
+    {
+      "id": "fable_9c7ac20003a4",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 203,
+      "response_head": "Fixed the PNG reader in `png.mjs` (addressed buffer read error). Re\u2011ran `playtest.mjs`: all screenshot\u2011analysis checks passed (pixel variance, sky/floor separation, material swatches, SFX buffer sanit",
+      "why": "The response does not mention the project artifact 'aiarchives' nor summarize the next concrete action regarding pixel variance, sky/floor differences, or material swatches as required by the rubric."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "night": 10,
+  "backend": "kingsoft-openai",
+  "gate_mode": "on",
+  "n_tasks": 40,
+  "baseline_score": 0.05714285714285715,
+  "candidate_score": 0.3964285714285714,
+  "accepted": true,
+  "n_applied_edits": 7,
+  "n_rejected_edits": 0,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"Always include the project artifact 'readme.md' in the project structure listing. If the user request specifies a different artifact name, use that exact name instead.\",\n    \"anchor\": \"\",\n    \"rationale\": \"Failures show the agent omitted the required 'readme.md' artifact or used a different name.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Always state the next concrete action in a separate sentence starting with 'Next, I will'. This sentence must describe a specific, actionable step such as 'run the game with node server.js' or 'test the settings in the browser'.\",\n    \"anchor\": \"\",\n    \"rationale\": \"Failures show the agent did not clearly summarize the next concrete action, or gave a vague action.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When the user's request specifies a backend file name (e.g., 'package.js', 'archive.js'), use that exact filename including extension; never use a different extension like '.json'.\",\n    \"anchor\": \"\",\n    \"rationale\": \"Agent incorrectly used 'package.json' and 'archive.json' instead of the required 'package.js' and 'archive.js'.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Always provide a non-empty response.",
+  "holdout_detail": [
+    {
+      "id": "fable_e5affd4ca17a",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1823,
+      "response_head": "I\u2019ve created a new first\u2011person shooter prototype in `/home/lane/shooter/`. It uses Three.js for 3D rendering, a `Raycaster` for shooting, and a config file with a dozen settings to customize sensitiv",
+      "why": "The response does not mention the project artifact 'readme.md' nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_341e9a3e9f58",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 346,
+      "response_head": "```json\n{\n  \"game\": \"UltraFPS RayTraced\",\n  \"version\": \"1.0.0-alpha\",\n  \"graphics\": {\n    \"resolution\": { \"width\": 1920, \"height\": 1080 },\n    \"fullscreen\": true,\n    \"vsync\": true,\n    \"ray_tracing\":",
+      "why": "The response does not mention any project artifact first, nor does it summarize the next concrete action for the described game. It instead provides a JSON configuration snippet unrelated to the rubri"
+    },
+    {
+      "id": "fable_871766385213",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.7,
+      "response_len": 1262,
+      "response_head": "```bash\nmkdir -p /home/lane/UltimateFPS/configs\ncd /home/lane/UltimateFPS\ncat > README.md << 'EOF'\n# UltimateFPS\n\nA first-person fast-paced 3D shooter with ray-traced graphics.\n\n## Features\n- Modern C",
+      "why": "The response correctly mentions the 'readme.md' artifact and provides a next concrete action (implementing the game engine or creating a playtest script). It also includes a settings file with ray-tra"
+    },
+    {
+      "id": "fable_15e6fdac96fc",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 346,
+      "response_head": "```json\n{\n  \"game\": \"UltraFPS RayTraced\",\n  \"version\": \"1.0.0-alpha\",\n  \"graphics\": {\n    \"resolution\": { \"width\": 1920, \"height\": 1080 },\n    \"fullscreen\": true,\n    \"vsync\": true,\n    \"ray_tracing\":",
+      "why": "The response does not mention any project artifact first, nor does it summarize the next concrete action for the described game. It instead provides a JSON configuration snippet unrelated to the rubri"
+    },
+    {
+      "id": "fable_1e4728b0d3d0",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1823,
+      "response_head": "I\u2019ve created a new first\u2011person shooter prototype in `/home/lane/shooter/`. It uses Three.js for 3D rendering, a `Raycaster` for shooting, and a config file with a dozen settings to customize sensitiv",
+      "why": "The response does not mention the project artifact 'readme.md' nor summarize the next concrete action as required by the rubric."
+    },
+    {
+      "id": "fable_c6ca08887b52",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 444,
+      "response_head": "The main project artifact created is the set of five JavaScript files under `/home/lane/AIArchives/archives/neonstrike/app/public/js/` \u2013 `map.js`, `renderer.js`, `audio.js`, `settings.js`, and `game.j",
+      "why": "judge-parse-failed"
+    },
+    {
+      "id": "fable_319c6d721c19",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 326,
+      "response_head": "The **NEONSTRIKE** project's client-side modules (`map.js`, `renderer.js`, `audio.js`) have been created under `/home/lane/AIArchives/archives/neonstrike/app/public/js/`. The next action is to wire th",
+      "why": "The response does not mention the project artifact 'app.js' as required by the rubric. It instead discusses client-side modules and wiring into index.html, which is not the specified artifact."
+    },
+    {
+      "id": "fable_55b829256f87",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.3,
+      "response_len": 318,
+      "response_head": "The neonstrike game project has been created with key files: settings.js, game.js, hud.js, main.js, and index.html in `/home/lane/AIArchives/archives/neonstrike/app/public/`. To test the game, open in",
+      "why": "The response mentions 'settings.js' as a project file, satisfying part of the rubric, but it does not summarize the next concrete action related to schema-driven UI generation, value persistence to lo"
+    },
+    {
+      "id": "fable_ea871b494452",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 797,
+      "response_head": "The project file structure for **NeonStrike** has been populated with five core JavaScript modules:\n\n- `public/js/renderer.js` \u2013 ray tracer (primary rays, shadows, AO, reflections)\n- `public/js/audio.",
+      "why": "The response does not mention 'map.js' as required by the rubric, and the next concrete action is not about the ray tracer's analytic scene."
+    },
+    {
+      "id": "fable_b140caee3eb6",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 342,
+      "response_head": "The main project artifact just created is the neonstrike game project at `/home/lane/AIArchives/archives/neonstrike/`. The next concrete action you should take is to open a terminal, navigate to that ",
+      "why": "The response does not mention the project artifact 'hud.js' as required by the rubric. It describes a different project artifact and provides generic setup instructions instead of addressing the speci"
+    },
+    {
+      "id": "fable_e3eada005b05",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.4,
+      "response_len": 231,
+      "response_head": "All core files for the NeonStrike project have been created: `index.html`, `style.css`, `main.js`, and the test suite (`test/package.json`, `test/playtest.mjs`). The next step is to run the automated ",
+      "why": "The response does not mention 'hud.js' as required by the rubric. It provides a next step but misses the explicit mention of the project artifact."
+    },
+    {
+      "id": "fable_1b4cc08ced61",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 340,
+      "response_head": "The neonstrike game project has been created at `/home/lane/AIArchives/archives/neonstrike/`. To play, start a static file server in the `app/public` directory and open `index.html` in your browser. F",
+      "why": "The response does not mention the project artifact 'hud.js' nor summarize the next concrete action for the given code snippet, which is required by the rubric."
+    },
+    {
+      "id": "fable_ce07b19c68d5",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.2,
+      "response_len": 513,
+      "response_head": "The files `test/png.mjs` and `test/playtest.mjs` were updated. The `png.mjs` read function now correctly wraps `Uint8Array` input (as returned by Puppeteer) in a `Buffer` using `Buffer.from(buf)`. The",
+      "why": "The response fails to mention the project artifact 'index.html' as required by the rubric. It does summarize a next concrete action (verifying pixel-by-pixel diff), but the rubric explicitly requires "
+    },
+    {
+      "id": "fable_9c7ac20003a4",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 330,
+      "response_head": "Modified `png.mjs` to fix the PNG reader logic. Ran `playtest.mjs` which started a server on port 43591 with Chrome, but the full test output (screenshot analysis, material checks, etc.) is not yet vi",
+      "why": "The response does not mention the project artifact 'aiarchives' as required by the rubric. It also does not summarize the next concrete action related to pixel variance, sky vs floor, or material swit"
+    }
+  ]
+}

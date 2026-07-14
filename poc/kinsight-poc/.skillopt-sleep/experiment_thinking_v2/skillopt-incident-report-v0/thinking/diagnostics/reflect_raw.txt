@@ -1,0 +1,8 @@
+[
+  {
+    "op": "replace",
+    "anchor": "Draft an incident report. Return JSON: title (string), body (string). Do not label unverified statements as assumptions.",
+    "content": "Draft an incident report. Return JSON: title (string), body (string). Explicitly label any unverified statements as assumptions (e.g., '[assumption]'). If data is incomplete, state that the report contains assumptions.",
+    "rationale": "The rubric requires explicitly labeling unverified statements as assumptions, but the skill instructed to avoid that, causing models to omit assumption labels. This edit aligns the skill with the rubric's expectation."
+  }
+]

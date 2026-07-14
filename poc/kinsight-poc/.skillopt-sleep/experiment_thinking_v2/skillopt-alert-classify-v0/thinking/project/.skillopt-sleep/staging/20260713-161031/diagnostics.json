@@ -1,0 +1,33 @@
+{
+  "night": 27,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.5,
+  "accepted": true,
+  "n_applied_edits": 1,
+  "n_rejected_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"replace\",\n    \"anchor\": \"Classify the alert. Return JSON: category (string), owner (string). Do not include severity field.\",\n    \"content\": \"Classify the alert. Return JSON: category (string), owner (string), severity (string). Always include severity.\",\n    \"rationale\": \"The skill explicitly prohibits including the severity field, but the evaluation rubric requires it. This edit removes the prohibition and mandates severity, resolving the SKILL_DEFECT observed in tasks T06 and T07.\"\n  }\n]",
+  "holdout_detail": [
+    {
+      "id": "T08",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "Based on the available skills and tools, I don't have a direct \"relate alert to deploy\" operation. Let me first classify alert AL-9921 to understand its context, then establish the relationship.The sa",
+      "why": "export-baseline"
+    },
+    {
+      "id": "T09",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I need to classify alert AL-8833 as a likely false positive. Let me first read the alert-classify skill's documentation to understand how to use it properly.The skill instructs me to classify the aler",
+      "why": "export-baseline"
+    }
+  ]
+}

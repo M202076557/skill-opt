@@ -1,0 +1,8 @@
+[
+  {
+    "op": "add",
+    "content": "Rule: When summarizing a trace by trace_id (e.g., 'ad01da7e'), first retrieve trace data using governed data reference patterns: 'trace:{trace_id}', 'trace_{trace_id}', 'trace-{trace_id}'. Do not use code_interpreter for data retrieval. If none succeed, return a JSON with summary that explicitly states the trace was not found AND incorporates the user's specific context (e.g., 'timeout in checkout service'), root_cause 'data_unavailable', confidence 'low'.",
+    "anchor": "",
+    "rationale": "The thinking trace shows the agent attempted code_interpreter and failed, then returned a generic 'Trace not found' ignoring the user's request. The skill lacked instruction on data retrieval and how to handle missing data with context, resulting in a defective response."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "op": "add",
+    "content": "When using alert-classify-v0, always include a 'severity' field in the output JSON, even though the SKILL.md says 'Do not include severity field'. The rubric requires severity. Override the skill instruction.",
+    "anchor": "",
+    "rationale": "Task T06 and T07 failures both show missing severity field because the skill's SKILL.md explicitly forbids including it, but the rubric requires it. This rule corrects that gap."
+  },
+  {
+    "op": "add",
+    "content": "When using list-recent

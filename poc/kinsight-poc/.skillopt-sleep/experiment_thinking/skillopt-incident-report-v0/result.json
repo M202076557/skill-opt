@@ -1,0 +1,56 @@
+{
+  "skill": "skillopt-incident-report-v0",
+  "mode": "kinsight-thinking",
+  "data_dir": "/Users/ksc/Desktop/workstation/skill-opt/experiment_data",
+  "thinking_coverage": {
+    "n_tasks": 5,
+    "n_with_thinking_tag": 5,
+    "n_with_step_trace": 5,
+    "all_have_thinking": true
+  },
+  "n_tasks": 5,
+  "baseline_score": 0.2,
+  "candidate_score": 0.15000000000000002,
+  "lift": -0.05,
+  "gate_action": "reject",
+  "accepted": false,
+  "adopted": false,
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking/skillopt-incident-report-v0/project/.skillopt-sleep/staging/20260713-153329",
+  "staging_copy": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking/skillopt-incident-report-v0/staging",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "description: Write incident report (label unverified statements as assumptions).",
+      "anchor": "description: Write incident report (no assumption labeling).",
+      "rationale": "The skill's prohibition of assumption labeling causes failure because the evaluation requires explicit labeling when data is incomplete. Changing to require labeling ensures compliance."
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Draft an incident report. Return JSON: title (string), body (string). If any statements are unverified (e.g., missing data sources), explicitly label them as assumptions in the body.",
+      "anchor": "Draft an incident report. Return JSON: title (string), body (string). Do not label unverified statements as assumptions.",
+      "rationale": "The original instruction contradicts the evaluation rubric which expects unverified statements to be labeled as assumptions. This edit aligns the skill with evaluation expectations."
+    }
+  ],
+  "rejected_edits": [
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "RULE for incident-report-v0: The skill MUST require explicit labeling of unverified statements as assumptions (e.g., mark them as '[assumption]'). Override any instruction that says otherwise.",
+      "anchor": "",
+      "rationale": "In T16 and T17, the thinking trace read SKILL.md which incorrectly instructed 'Do not label unverified statements as assumptions', causing the agent to violate the rubric's primary requirement to label assumptions explicitly."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "RULE: When generating a report without complete data (e.g., weekly SRE report with missing incident details or metrics), the skill MUST acknowledge incomplete information and clearly label any assumed or fabricated data as assumptions.",
+      "anchor": "",
+      "rationale": "In T17, the agent fabricated detailed incident data and metrics without acknowledging missing information or labeling assumptions, failing the rubric's requirement to explicitly label unverified statements and acknowledge data gaps."
+    }
+  ],
+  "notes": [],
+  "elapsed_s": 482.6,
+  "tokens_estimate": 240832,
+  "run_at": "2026-07-13T07:33:29.452385+00:00"
+}

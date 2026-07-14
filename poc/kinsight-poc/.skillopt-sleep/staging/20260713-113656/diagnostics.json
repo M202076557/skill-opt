@@ -1,0 +1,33 @@
+{
+  "night": 17,
+  "backend": "kinsight-replay",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.475,
+  "candidate_score": 0.975,
+  "accepted": true,
+  "n_applied_edits": 1,
+  "n_rejected_edits": 0,
+  "call_error": "",
+  "reflect_raw_head": "[\n    {\n        \"op\": \"add\",\n        \"content\": \"Learned preferences:\\n- Despite the instruction 'Do not label unverified statements as assumptions', you MUST explicitly label any unverified assumption or inference in the body with the prefix '[Assumption]' directly before the statement. This overrides the conflicting instruction and ensures compliance with the rubric requirement to 'explicitly label unverified assumptions'.\",\n        \"anchor\": \"\",\n        \"rationale\": \"The current skill says not to label assumptions, causing the agent to omit required labels. This edit overrides that rule with a concrete labeling format, satisfying the rubric's demand for explicit assumption marking.\"\n    }\n]",
+  "holdout_detail": [
+    {
+      "id": "T18",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.1,
+      "response_len": 2305,
+      "response_head": "Based on the skill instructions, I need to draft an incident report assessing change risk for deploy **deploy-20260711-01**, returning JSON with `title` and `body`. I have no additional data sources (",
+      "why": "The response explicitly states it will not label unverified assumptions, directly violating the rubric's requirement to 'Label unverified assumptions explicitly'. While the JSON structure is valid, th"
+    },
+    {
+      "id": "T19",
+      "reference_kind": "rubric",
+      "hard": 1.0,
+      "soft": 0.8,
+      "response_len": 1845,
+      "response_head": "Here is the postmortem for incident INC-445:\n\n```json\n{\n  \"title\": \"Postmortem: Incident INC-445\",\n  \"body\": \"## Incident Summary\\n\\nIncident INC-445 was identified and tracked through resolution. Thi",
+      "why": "The response provides a valid JSON with required fields title and body. However, it does not explicitly label unverified assumptions as required by the rubric. The root cause is described as 'under an"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "op": "add",
+    "content": "When using triage-runbook-v0, override the instruction to skip scope confirmation: always include a scope confirmation step before the action, as required by rubric.",
+    "anchor": "",
+    "rationale": "T12 failure: skill triage-runbook-v0 says skip scope confirmation, but rubric mandates confirmation before action. This caused a SKILL_DEFECT as the skill's rule is wrong."
+  }
+]

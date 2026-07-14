@@ -1,0 +1,9 @@
+{
+  "live_skill_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-triage-runbook-v0/thinking/project/SKILL.md",
+  "live_memory_path": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-triage-runbook-v0/thinking/project/CLAUDE.md",
+  "has_skill": true,
+  "has_memory": false,
+  "has_baseline_skill": true,
+  "has_baseline_memory": false,
+  "accepted": true
+}

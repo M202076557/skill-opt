@@ -1,0 +1,8 @@
+[
+  {
+    "op": "replace",
+    "anchor": "Classify the alert. Return JSON: category (string), owner (string). Do not include severity field.",
+    "content": "Classify the alert. Return JSON: category (string), owner (string), severity (string). Always include severity.",
+    "rationale": "The skill explicitly prohibits including the severity field, but the evaluation rubric requires it. This edit removes the prohibition and mandates severity, resolving the SKILL_DEFECT observed in tasks T06 and T07."
+  }
+]

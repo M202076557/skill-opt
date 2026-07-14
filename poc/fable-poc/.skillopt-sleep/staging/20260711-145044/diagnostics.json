@@ -1,0 +1,14 @@
+{
+  "night": 12,
+  "backend": "kingsoft-openai",
+  "gate_mode": "off",
+  "n_tasks": 40,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": true,
+  "n_applied_edits": 7,
+  "n_rejected_edits": 0,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When a task requires referencing specific project artifacts (e.g., 'package.js', 'archive.js', 'index.js', 'map.js', 'settings.js'), always include the exact filename as stated in the rubric or task description. Do not substitute similar names (e.g., 'package.json' for 'package.js').\",\n    \"rationale\": \"Prevents omission or misnaming of required artifacts, which was a recurring failure.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"Every response must contain a clear, imperative sentence summarizing the next concrete action to take (e.g., 'Create the map.js file', 'Inspect the archives directory for package.js'). This action must be directly derived from the task's rubric and explicitly stated, not just implied.\",\n    \"rationale\": \"Addresses failures where the next concrete action was missing from the response.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"If the response describes completed work (e.g., 'All files created successfully'), immediately follow it with the next concrete action as required by the rubric. Do not end with only a status summary.\",\n    \"rationale\": \"Ensures that status updates are always paired with a required next step, prev",
+  "holdout_detail": []
+}

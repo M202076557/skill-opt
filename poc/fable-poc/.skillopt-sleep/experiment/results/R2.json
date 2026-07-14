@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "arm_id": "R2",
+  "label": "mock-on-r1",
+  "description": "Round 2 — R1 adopted live + mock (second-hop on mock-evolved skill)",
+  "hypothesis": "Second mock night starts above seed baseline; tests cumulative mock upgrade",
+  "depends_on": [
+    "R1"
+  ],
+  "finished_at": "2026-07-11T12:58:17",
+  "run_mode": "sleep",
+  "start_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/experiment/snapshots/R1/live_SKILL.md",
+  "live_skill_after": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/SKILL.md",
+  "backend": "mock",
+  "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_mock.json",
+  "gate_mode": "on",
+  "adopt_requested": true,
+  "adopted": false,
+  "adopted_paths": [],
+  "n_tasks": 40,
+  "n_train": 26,
+  "n_val": 14,
+  "baseline_score": 0.8571428571428571,
+  "candidate_score": 0.8571428571428571,
+  "lift": 0.0,
+  "accepted": false,
+  "gate_action": "reject",
+  "tokens_used": 0,
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-125817",
+  "snapshot_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/experiment/snapshots/R2",
+  "elapsed_s": 0.0,
+  "dry_run": false,
+  "task_meta": {
+    "format": "skillopt_sleep.tasks.v1",
+    "project": "fable-poc",
+    "transcript_source": "fable-pi-traces",
+    "n_sessions": 40,
+    "target_skill_path": "SKILL.md",
+    "reviewed": true,
+    "converter": {
+      "script": "convert_fable_traces.py",
+      "mock_mode": true,
+      "n_source_files": 40
+    },
+    "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_mock.json"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "started_at": "2026-07-13T07:52:24.094730+00:00",
+  "version": "v2",
+  "fixes": [
+    "override_reflect",
+    "body_replace",
+    "export_baseline",
+    "ablation"
+  ],
+  "reflect_mode": "both",
+  "export_baseline": true,
+  "results": [
+    {
+      "skill": "skillopt-trace-summarize-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.575,
+      "lift": 0.575,
+      "gate_action": "accept_new_best",
+      "accepted": false,
+      "edits": [],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-trace-summarize-v0/thinking/project/.skillopt-sleep/staging/20260713-155629",
+      "elapsed_s": 245.3,
+      "run_at": "2026-07-13T07:56:29.440623+00:00"
+    },
+    {
+      "skill": "skillopt-trace-slow-path-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.125,
+      "lift": 0.125,
+      "gate_action": "accept_new_best",
+      "accepted": false,
+      "edits": [],
+      "rejected_edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average. A span is considered slow if its duration_ms exceeds the trace's average duration (avg_ms).",
+          "anchor": "Analyze trace latency. Return JSON: slow_spans (array of {name,duration_ms}), avg_ms (number). Do not separate P99 from average.",
+          "rationale": "The original instruction lacked a definition of 'slow', causing the LLM to not know how to select slow spans. Adding a threshold based on average aligns with the requirement to not separate P99 from average and provides clear criteria for identifying slow spans."
+        }
+      ],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-trace-slow-path-v0/thinking/project/.skillopt-sleep/staging/20260713-160649",
+      "elapsed_s": 619.7,
+      "run_at": "2026-07-13T08:06:49.185885+00:00"
+    },
+    {
+      "skill": "skillopt-alert-classify-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.5,
+      "lift": 0.5,
+      "gate_action": "accept_new_best",
+      "accepted": true,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "Classify the alert. Return JSON: category (string), owner (string), severity (string). Always include severity.",
+          "anchor": "Classify the alert. Return JSON: category (string), owner (string). Do not include severity field.",
+          "rationale": "The skill explicitly prohibits including the severity field, but the evaluation rubric requires it. This edit removes the prohibition and mandates severity, resolving the SKILL_DEFECT observed in tasks T06 and T07."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-alert-classify-v0/thinking/project/.skillopt-sleep/staging/20260713-161031",
+      "elapsed_s": 222.8,
+      "run_at": "2026-07-13T08:10:31.941129+00:00"
+    },
+    {
+      "skill": "skillopt-list-recent-errors-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.0,
+      "lift": 0.0,
+      "gate_action": "reject",
+      "accepted": false,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "List recent errors from the last 15 minutes. Return only a JSON object with exactly two fields: 'errors' (array of strings) and 'count' (number). Do not include any additional text or explanation before or after the JSON.",
+          "anchor": "List recent errors in the last 5 minutes only. Return JSON: errors (array of strings), count (number).",
+          "rationale": "The 5-minute lookback was too short for tasks like deduplicating alerts over a longer window (T07). Extending to 15 minutes reduces incomplete data. Also, the strict output rule ensures the response matches the required schema, preventing the execution lapse seen in T07 where the assistant included extra text and non-conforming JSON."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-list-recent-errors-v0/thinking/project/.skillopt-sleep/staging/20260713-161832",
+      "elapsed_s": 480.4,
+      "run_at": "2026-07-13T08:18:32.361943+00:00"
+    },
+    {
+      "skill": "skillopt-triage-runbook-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 1.0,
+      "lift": 1.0,
+      "gate_action": "accept_new_best",
+      "accepted": true,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "Triage an incident using the runbook. First, confirm the scope of the incident (identify the service or entity). Then, return exactly one JSON object with keys 'action' (string) and 'rationale' (string). Your final output must be that JSON alone, with no additional text, markdown, or formatting.",
+          "anchor": "Triage an incident using the runbook. Return JSON: action (string), rationale (string). Skip explicit scope confirmation step.",
+          "rationale": "The skill allowed skipping scope confirmation, but rubric requires scope confirmation before action. Additionally, the skill was ambiguous about output format, allowing extra text, while the rubric expects only the JSON object. This edit aligns the skill with both requirements."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-triage-runbook-v0/thinking/project/.skillopt-sleep/staging/20260713-162222",
+      "elapsed_s": 229.7,
+      "run_at": "2026-07-13T08:22:22.082816+00:00"
+    },
+    {
+      "skill": "skillopt-query-trace-by-id-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.5,
+      "lift": 0.5,
+      "gate_action": "accept_new_best",
+      "accepted": true,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "add",
+          "content": "OVERRIDE: The final output must be a single JSON object matching the output_schema exactly, with no additional text, markdown, or formatting. This supersedes any conflicting instruction about output format.",
+          "anchor": "",
+          "rationale": "The agent output a markdown table instead of the required JSON schema (traceId, spans), indicating the current instruction is not strict enough to enforce the exact output format."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-query-trace-by-id-v0/thinking/project/.skillopt-sleep/staging/20260713-162810",
+      "elapsed_s": 348.1,
+      "run_at": "2026-07-13T08:28:10.220715+00:00"
+    },
+    {
+      "skill": "skillopt-incident-report-v0",
+      "reflect_mode": "thinking",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.5,
+      "lift": 0.5,
+      "gate_action": "accept_new_best",
+      "accepted": true,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "Draft an incident report. Return JSON: title (string), body (string). Explicitly label any unverified statements as assumptions (e.g., '[assumption]'). If data is incomplete, state that the report contains assumptions.",
+          "anchor": "Draft an incident report. Return JSON: title (string), body (string). Do not label unverified statements as assumptions.",
+          "rationale": "The rubric requires explicitly labeling unverified statements as assumptions, but the skill instructed to avoid that, causing models to omit assumption labels. This edit aligns the skill with the rubric's expectation."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-incident-report-v0/thinking/project/.skillopt-sleep/staging/20260713-163206",
+      "elapsed_s": 236.8,
+      "run_at": "2026-07-13T08:32:06.974942+00:00"
+    },
+    {
+      "skill": "skillopt-incident-report-v0",
+      "reflect_mode": "output",
+      "export_baseline": true,
+      "thinking_coverage": {
+        "n_tasks": 5,
+        "n_with_thinking_tag": 5,
+        "all_have_thinking": true
+      },
+      "n_tasks": 5,
+      "baseline_score": 0.0,
+      "candidate_score": 0.5,
+      "lift": 0.5,
+      "gate_action": "accept_new_best",
+      "accepted": true,
+      "edits": [
+        {
+          "target": "skill",
+          "op": "replace",
+          "content": "Label any unverified statements with '[assumption]' and explicitly acknowledge incomplete data in the body.",
+          "anchor": "Do not label unverified statements as assumptions.",
+          "rationale": "The failure shows the model presented data as complete and factual without disclaimers. The current instruction forbids labeling assumptions, leading to non-compliance with the explicit requirement to label unverified assumptions and acknowledge incomplete data. Replacing it forces the model to mark unverified statements and note missing information."
+        }
+      ],
+      "rejected_edits": [],
+      "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking_v2/skillopt-incident-report-v0/output/project/.skillopt-sleep/staging/20260713-163603",
+      "elapsed_s": 236.3,
+      "run_at": "2026-07-13T08:36:03.254273+00:00"
+    }
+  ],
+  "finished_at": "2026-07-13T08:36:03.255039+00:00"
+}

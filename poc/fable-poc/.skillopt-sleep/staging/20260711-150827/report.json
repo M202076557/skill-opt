@@ -1,0 +1,47 @@
+{
+  "night": 13,
+  "project": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc",
+  "started_at": "2026-07-11T14:50:45",
+  "ended_at": "2026-07-11T15:08:27",
+  "n_sessions": 0,
+  "n_tasks": 40,
+  "n_replayed": 40,
+  "baseline_score": 0.22857142857142856,
+  "candidate_score": 0.2964285714285714,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "Always begin the response with the exact name of the main project artifact (e.g., 'readme.md', 'archive.js', 'package.js') and its directory path. Example: 'Created readme.md in /path/project/.'",
+      "anchor": "",
+      "rationale": "Fixes failures where the response omitted required artifact names like readme.md, archive.js, package.js."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "If the rubric lists multiple required artifacts, mention each exact filename in the response. Do not use generic terms like 'files' or 'directories'.",
+      "anchor": "",
+      "rationale": "Ensures all required artifact names from the rubric are explicitly stated, preventing parse failures."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "End the response with a sentence starting with 'Next concrete action:' that describes a single next step involving one of the required artifacts (e.g., 'Next concrete action: edit readme.md to add installation instructions').",
+      "anchor": "",
+      "rationale": "Addresses failures where the response lacked a next concrete action related to a required artifact."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "Output only plain English sentences. Do not include code blocks, HTML tags, directory tree listings, or terminal output. The entire response must be parseable as a single block of text.",
+      "anchor": "",
+      "rationale": "Eliminates judge-parse-failed errors caused by formatting that the evaluator cannot parse."
+    }
+  ],
+  "rejected_edits": [],
+  "tokens_used": 269597,
+  "notes": []
+}

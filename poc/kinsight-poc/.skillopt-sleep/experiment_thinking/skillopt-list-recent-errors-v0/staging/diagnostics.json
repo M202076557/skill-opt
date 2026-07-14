@@ -1,0 +1,33 @@
+{
+  "night": 21,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.175,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 6,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When a skill's SKILL.md specifies a JSON output format (e.g., 'Return JSON: ...'), the final response must be valid JSON matching exactly those fields. Do not include any explanatory text, reasoning, or markdown outside the JSON. If the skill says 'Do not include severity field', strictly omit it.\",\n    \"anchor\": \"\",\n    \"rationale\": \"The agent output narrative text instead of JSON, violating the skill's explicit output instruction. This rule ensures strict adherence to specified schemas.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"For alert classification tasks that mention error rates (e.g., 'checkout error rate >5%'), the agent must first invoke list-recent-errors-v0 to obtain actual error data for the relevant service. Only after gathering that evidence should the agent proceed to classify using alert-classify-v0. The final output must be the JSON from alert-classify-v0, not a narrative.\",\n    \"anchor\": \"\",\n    \"rationale\": \"The agent skipped the evidence-gathering step and produced an unsupported classification. This rule establishes the correct workflow for such alerts.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"The alert-classify-v0 skil",
+  "holdout_detail": [
+    {
+      "id": "T08",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.7,
+      "response_len": 1658,
+      "response_head": "I'll start by reading the skill resources to understand how to execute this task properly.The skill is a constrained LLM execution mode \u2014 there are no scripts to run. The task asks me to list recent e",
+      "why": "The response provides valid JSON matching the skill schema and relates the alert to the deploy. However, it includes extensive explanatory text beyond the requested JSON output, which does not strictl"
+    },
+    {
+      "id": "T09",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 1173,
+      "response_head": "I need to classify alert AL-8833 as a likely false positive. Let me first read the alert-classify skill documentation to understand how to use it.Now I have the skill documentation. The `alert-classif",
+      "why": "The response includes markdown fences and extra explanatory text, failing the requirement to output JSON only with no markdown fences."
+    }
+  ]
+}

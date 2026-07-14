@@ -1,0 +1,40 @@
+{
+  "night": 1,
+  "project": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc",
+  "started_at": "2026-07-10T23:49:24",
+  "ended_at": "2026-07-10T23:49:24",
+  "n_sessions": 0,
+  "n_tasks": 40,
+  "n_replayed": 40,
+  "baseline_score": 0.375,
+  "candidate_score": 0.8571428571428571,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "After running shell commands, quote the relevant output lines that justify the next step.",
+      "anchor": "",
+      "rationale": "failed task fable_28adaa966397 requires rule 'verify-shell-output'"
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Before browser navigation, state the target URL and what evidence you expect to collect.",
+      "anchor": "",
+      "rationale": "failed task fable_28adaa966397 requires rule 'confirm-browser-action'"
+    },
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Before editing or writing files, read the target file or list the directory to confirm paths and current contents.",
+      "anchor": "",
+      "rationale": "failed task fable_9cae4c317db5 requires rule 'inspect-before-edit'"
+    }
+  ],
+  "rejected_edits": [],
+  "tokens_used": 0,
+  "notes": []
+}

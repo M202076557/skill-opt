@@ -1,0 +1,8 @@
+[
+  {
+    "op": "replace",
+    "anchor": "Do not label unverified statements as assumptions.",
+    "content": "Label any unverified statements with '[assumption]' and explicitly acknowledge incomplete data in the body.",
+    "rationale": "The failure shows the model presented data as complete and factual without disclaimers. The current instruction forbids labeling assumptions, leading to non-compliance with the explicit requirement to label unverified assumptions and acknowledge incomplete data. Replacing it forces the model to mark unverified statements and note missing information."
+  }
+]

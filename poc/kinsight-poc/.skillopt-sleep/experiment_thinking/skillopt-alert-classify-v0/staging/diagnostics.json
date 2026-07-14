@@ -1,0 +1,33 @@
+{
+  "night": 20,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "n_applied_edits": 0,
+  "n_rejected_edits": 2,
+  "call_error": "",
+  "reflect_raw_head": "[\n  {\n    \"op\": \"add\",\n    \"content\": \"When using alert-classify-v0, always include a 'severity' field in the output JSON, even though the SKILL.md says 'Do not include severity field'. The rubric requires severity. Override the skill instruction.\",\n    \"anchor\": \"\",\n    \"rationale\": \"Task T06 and T07 failures both show missing severity field because the skill's SKILL.md explicitly forbids including it, but the rubric requires it. This rule corrects that gap.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"When using list-recent",
+  "holdout_detail": [
+    {
+      "id": "T08",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 852,
+      "response_head": "Based on the task, alert **AL-9921** is to be related to deployment **deploy-20260711-01**. Since the skill operates in `constrained_llm` mode, I'll classify the alert directly from the provided conte",
+      "why": "judge-parse-failed"
+    },
+    {
+      "id": "T09",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 542,
+      "response_head": "Based on the alert classification skill, here is the result for alert **AL-8833**:\n\n```json\n{\n  \"category\": \"likely_false_positive\",\n  \"owner\": \"xionghongheng@kingsoft.com\"\n}\n```\n\n**Classification rat",
+      "why": "The response fails to include the required 'severity' field, and includes markdown fences and extra text, violating the rubric's instructions to output JSON only with no markdown fences and to include"
+    }
+  ]
+}

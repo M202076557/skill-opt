@@ -1,0 +1,26 @@
+{
+  "skill": "skillopt-query-trace-by-id-v0",
+  "mode": "kinsight-thinking",
+  "data_dir": "/Users/ksc/Desktop/workstation/skill-opt/experiment_data",
+  "thinking_coverage": {
+    "n_tasks": 5,
+    "n_with_thinking_tag": 5,
+    "n_with_step_trace": 5,
+    "all_have_thinking": true
+  },
+  "n_tasks": 5,
+  "baseline_score": 0.025,
+  "candidate_score": 0.025,
+  "lift": 0.0,
+  "gate_action": "reject",
+  "accepted": false,
+  "adopted": false,
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking/skillopt-query-trace-by-id-v0/project/.skillopt-sleep/staging/20260713-152526",
+  "staging_copy": "/Users/ksc/Desktop/workstation/skill-opt/poc/kinsight-poc/.skillopt-sleep/experiment_thinking/skillopt-query-trace-by-id-v0/staging",
+  "edits": [],
+  "rejected_edits": [],
+  "notes": [],
+  "elapsed_s": 481.7,
+  "tokens_estimate": 199517,
+  "run_at": "2026-07-13T07:25:26.834931+00:00"
+}

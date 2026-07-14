@@ -32,8 +32,19 @@ tmp/
 **/线上机器登录方式*
 **/k8s配置*
 
-# SkillOpt-Sleep runtime artifacts
+# SkillOpt-Sleep runtime artifacts — allow under poc/ for experiment dumps
 **/.skillopt-sleep/
+# Un-ignore poc tree so nested .skillopt-sleep can be tracked
+!poc/
+!poc/**/
+!poc/**/.skillopt-sleep/
+!poc/**/.skillopt-sleep/**
+
+# Re-assert ignores that the poc/** un-ignore would otherwise reopen
+poc/.venv/
+poc/**/.venv/
+poc/config/*.yaml
+!poc/config/*.yaml.example
 
 # Prod exports can embed plaintext passwords / jump-host creds in skill bodies
 experiment_data/prod_export/

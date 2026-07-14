@@ -1,0 +1,33 @@
+{
+  "night": 28,
+  "backend": "kinsight-thinking",
+  "gate_mode": "on",
+  "n_tasks": 5,
+  "baseline_score": 0.0,
+  "candidate_score": 0.0,
+  "accepted": false,
+  "n_applied_edits": 1,
+  "n_rejected_edits": 0,
+  "call_error": "empty-response",
+  "reflect_raw_head": "[\n    {\n        \"op\": \"replace\",\n        \"anchor\": \"List recent errors in the last 5 minutes only. Return JSON: errors (array of strings), count (number).\",\n        \"content\": \"List recent errors from the last 15 minutes. Return only a JSON object with exactly two fields: 'errors' (array of strings) and 'count' (number). Do not include any additional text or explanation before or after the JSON.\",\n        \"rationale\": \"The 5-minute lookback was too short for tasks like deduplicating alerts over a longer window (T07). Extending to 15 minutes reduces incomplete data. Also, the strict output rule ensures the response matches the required schema, preventing the execution lapse seen in T07 where the assistant included extra text and non-conforming JSON.\"\n    }\n]",
+  "holdout_detail": [
+    {
+      "id": "T08",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "Based on the available skills and tools, I don't have a direct \"relate alert to deploy\" operation. Let me first classify alert AL-9921 to understand its context, then establish the relationship.The sa",
+      "why": "export-baseline"
+    },
+    {
+      "id": "T09",
+      "reference_kind": "rubric",
+      "hard": 0.0,
+      "soft": 0.0,
+      "response_len": 800,
+      "response_head": "I need to classify alert AL-8833 as a likely false positive. Let me first read the alert-classify skill's documentation to understand how to use it properly.The skill instructs me to classify the aler",
+      "why": "export-baseline"
+    }
+  ]
+}

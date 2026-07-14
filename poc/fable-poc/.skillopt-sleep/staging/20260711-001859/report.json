@@ -1,0 +1,55 @@
+{
+  "night": 2,
+  "project": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc",
+  "started_at": "2026-07-11T00:07:04",
+  "ended_at": "2026-07-11T00:18:59",
+  "n_sessions": 0,
+  "n_tasks": 14,
+  "n_replayed": 14,
+  "baseline_score": 0.010714285714285714,
+  "candidate_score": 0.4321428571428571,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "no_edits_reason": "",
+  "edits": [
+    {
+      "target": "skill",
+      "op": "add",
+      "content": "Learned preferences:\n- Every response (including after tool calls and code generation) MUST contain a line starting with 'Artifact: ' followed by the exact filename of the current project artifact, and a line starting with 'Next action: ' followed by a one-sentence summary of the next concrete step. This overrides any previous instruction that permits responses without these elements.\n- Never output a code snippet, file listing, or success message without including the artifact name and next action as specified above.\n- When starting a new project or task, first look for a README.md file. If it does not exist, create one with a brief description and a list of key artifacts (e.g., main.js, settings.js). Then set the artifact to 'README.md' and state the next action.\n- After creating or modifying any file, always mention that file's name in the Artifact line and describe what was done and the immediate next step.",
+      "anchor": "After shell commands, summarize the relevant output that informs the next step.",
+      "rationale": "The recurring failures all lack mention of the specific artifact file and a concrete next action. Adding these rules forces the agent to always reference the file name and describe the next step, directly addressing the failing criteria."
+    }
+  ],
+  "rejected_edits": [
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "Learned preferences:\n- Your response must consist of exactly two lines: first line 'Artifact: <filename>', second line 'Next action: <action>'. No additional text or commentary.",
+      "anchor": "",
+      "rationale": "The judge-parse-failed errors indicate the output format was not recognized. Enforcing a strict two-line format ensures the evaluator can parse the artifact and next action."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "- The <filename> in 'Artifact:' must be the base name of the file being created or edited, extracted from the file path in the user's snippet (e.g., 'map.js' from '/home/lane/.../map.js'). If no path is given, infer from code context.",
+      "anchor": "",
+      "rationale": "Failures show the agent outputs wrong artifact names like 'index.html' or 'test/package.json' instead of the actual file. This rule forces correct identification."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "- The <action> in 'Next action:' must be a concrete, code-specific next step directly derived from the snippet's purpose. Avoid generic actions like 'run the project' or 'verify it works' unless the snippet explicitly describes testing.",
+      "anchor": "",
+      "rationale": "Failures show 'Next action: Run playtest again' or 'Next action: verify the project runs' which are too vague and not tied to the snippet's technical details."
+    },
+    {
+      "target": "memory",
+      "op": "add",
+      "content": "- Never output a summary of multiple files or overall progress (e.g., 'All five core JavaScript files have been created'). Each response must be dedicated solely to the current artifact indicated by the snippet.",
+      "anchor": "",
+      "rationale": "Several failures occurred because the agent summarized all files instead of focusing on the single file requested, causing the artifact to be missing."
+    }
+  ],
+  "tokens_used": 157269,
+  "notes": []
+}

@@ -1,0 +1,103 @@
+# SkillOpt-Sleep Fable PoC — controlled experiment plan
+# Fixed split: seed=42, holdout=0.34 → 26 train + 14 val (40 sessions)
+# Do NOT use --max-tasks for main arms (keeps train/val disjoint).
+
+version: 1
+project: fable-poc
+seed_skill: skills/seed_SKILL.md
+live_skill: SKILL.md
+live_memory: CLAUDE.md
+results_dir: .skillopt-sleep/experiment/results
+snapshots_dir: .skillopt-sleep/experiment/snapshots
+
+# ── Main progression (mock line → LLM line) ──────────────────────────────
+
+arms:
+  R1:
+    label: mock-seed-v0
+    description: "Round 1 — seed + mock backend (pipeline + rule-based self-upgrade)"
+    start_skill: seed
+    backend: mock
+    tasks: tasks_mock.json
+    gate_mode: on
+    adopt: true
+    depends_on: []
+    hypothesis: "Mock reflect adds rule:* tags; gate should accept; live becomes skill_v1_mock"
+
+  R2:
+    label: mock-on-r1
+    description: "Round 2 — R1 adopted live + mock (second-hop on mock-evolved skill)"
+    start_skill: arm:R1:live
+    backend: mock
+    tasks: tasks_mock.json
+    gate_mode: on
+    adopt: true
+    depends_on: [R1]
+    hypothesis: "Second mock night starts above seed baseline; tests cumulative mock upgrade"
+
+  R3:
+    label: llm-seed-v0
+    description: "Round 3 — fresh seed + LLM (real reflect/replay track, isolated from mock)"
+    start_skill: seed
+    backend: kingsoft
+    tasks: tasks_real.json
+    gate_mode: on
+    adopt: true
+    depends_on: []
+    hypothesis: "LLM learns rubric-aligned LEARNED block; gate accept => skill_v1_llm"
+
+  R4:
+    label: llm-on-r3
+    description: "Round 4 — R3 adopted live + LLM (second-hop on LLM-evolved skill)"
+    start_skill: arm:R3:live
+    backend: kingsoft
+    tasks: tasks_real.json
+    gate_mode: on
+    adopt: true
+    depends_on: [R3]
+    hypothesis: "Second LLM night refines v1; baseline should reflect R3 adopt, not seed"
+
+  # ── Controls & ablations (Round 5 family) ─────────────────────────────
+
+  R5:
+    label: llm-seed-no-adopt
+    description: "Control — seed + LLM + gate on, but NO adopt (measures proposal-only)"
+    start_skill: seed
+    backend: kingsoft
+    tasks: tasks_real.json
+    gate_mode: on
+    adopt: false
+    depends_on: []
+    hypothesis: "Candidate may beat baseline in staging, but live stays seed; isolates adopt step"
+
+  R6:
+    label: llm-gate-off
+    description: "Ablation — seed + LLM + gate OFF (greedy accept, no val safety filter)"
+    start_skill: seed
+    backend: kingsoft
+    tasks: tasks_real.json
+    gate_mode: "off"
+    adopt: false
+    hypothesis: "Shows what gate rejects; candidate always 'accepted' in greedy mode"
+
+  R7:
+    label: llm-on-r4
+    description: "Round 5+ — R4 adopted live + LLM third hop (multi-night LLM chain)"
+    start_skill: arm:R4:live
+    backend: kingsoft
+    tasks: tasks_real.json
+    gate_mode: on
+    adopt: true
+    depends_on: [R4]
+    hypothesis: "Tests diminishing returns / overfitting on rubric after two LLM nights"
+
+  R8:
+    label: eval-seed-baseline
+    description: "Reference — no sleep; external eval of frozen seed only (scores for comparison table)"
+    start_skill: seed
+    backend: kingsoft
+    tasks: tasks_real.json
+    run_mode: eval_only
+    eval_split: val
+    depends_on: []
+    hypothesis: "Fixed seed baseline on val; anchor for seed vs v1 external eval"

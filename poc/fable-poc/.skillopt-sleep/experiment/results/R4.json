@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "arm_id": "R4",
+  "label": "llm-on-r3",
+  "description": "Round 4 — R3 adopted live + LLM (second-hop on LLM-evolved skill)",
+  "hypothesis": "Second LLM night refines v1; baseline should reflect R3 adopt, not seed",
+  "depends_on": [
+    "R3"
+  ],
+  "finished_at": "2026-07-11T14:04:10",
+  "run_mode": "sleep",
+  "start_skill": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/experiment/snapshots/R3/live_SKILL.md",
+  "live_skill_after": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/SKILL.md",
+  "backend": "kingsoft",
+  "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_real.json",
+  "gate_mode": "on",
+  "adopt_requested": true,
+  "adopted": true,
+  "adopted_paths": [
+    "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/SKILL.md",
+    "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/CLAUDE.md"
+  ],
+  "n_tasks": 40,
+  "n_train": 26,
+  "n_val": 14,
+  "baseline_score": 0.05714285714285715,
+  "candidate_score": 0.3964285714285714,
+  "lift": 0.3393,
+  "accepted": true,
+  "gate_action": "accept_new_best",
+  "tokens_used": 392942,
+  "staging_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/staging/20260711-140410",
+  "snapshot_dir": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/.skillopt-sleep/experiment/snapshots/R4",
+  "elapsed_s": 1602.2,
+  "dry_run": false,
+  "task_meta": {
+    "format": "skillopt_sleep.tasks.v1",
+    "project": "fable-poc",
+    "transcript_source": "fable-pi-traces",
+    "n_sessions": 40,
+    "target_skill_path": "SKILL.md",
+    "reviewed": true,
+    "converter": {
+      "script": "convert_fable_traces.py",
+      "mock_mode": false,
+      "n_source_files": 40
+    },
+    "tasks_file": "/Users/ksc/Desktop/workstation/skill-opt/poc/fable-poc/tasks/tasks_real.json"
+  }
+}
